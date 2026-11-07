@@ -143,6 +143,28 @@ export const FESTIVAL_ARTICLES: FestivalArticleItem[] = [
             bn: bnFestivalArticles['twelve-months-and-equivalent-vishnu-names'],
         },
     },
+    {
+        id: 6,
+        slug: 'what-srila-prabhupada-said-about-dipavali',
+        order: 6,
+        festival: 'Dipavali (Diwali)',
+        festivalTamil: 'தீபாவளி பண்டிகை',
+        readTime: '9 min read',
+        readTimeTamil: '9 நிமிட வாசிப்பு',
+        scripturePramana: 'Srimad-Bhagavatam 10.9.1–2 (Purport), Sri Caitanya-caritamrta Madhya 15.36, Krishna Book Ch. 16, Srila Prabhupada Letters (1967, 1968)',
+        scripturePramanaTamil: 'ஸ்ரீமத் பாகவதம், ஸ்கந்தம் 10, அத்தியாயம் 9, சுலோகங்கள் 1–2 (பொருளுரை), ஸ்ரீ சைதன்ய சரிதாம்ருதம், மத்திய லீலை, அத்தியாயம் 15, சுலோகம் 36, கிருஷ்ணா புத்தகம், ஸ்ரீல பிரபுபாதர் கடிதங்கள்',
+        imageUrl: '/images/festival-insights/what-srila-prabhupada-said-about-dipavali.jpg',
+        imageAlt: 'Mother Yashoda binding child Krishna as Lord Damodara on Dipavali day',
+        translations: {
+            en: enFestivalArticles['what-srila-prabhupada-said-about-dipavali'],
+            ta: taFestivalArticles['what-srila-prabhupada-said-about-dipavali'],
+            hi: hiFestivalArticles['what-srila-prabhupada-said-about-dipavali'],
+            te: teFestivalArticles['what-srila-prabhupada-said-about-dipavali'],
+            kn: knFestivalArticles['what-srila-prabhupada-said-about-dipavali'],
+            ml: mlFestivalArticles['what-srila-prabhupada-said-about-dipavali'],
+            bn: bnFestivalArticles['what-srila-prabhupada-said-about-dipavali'],
+        },
+    },
 ];
 
 export function getFestivalArticleBySlug(slugOrId: string): FestivalArticleItem | undefined {

@@ -424,5 +424,130 @@ His Divine Grace A. C. Bhaktivedanta Swami Prabhupada strictly implemented the *
 
 > *"Everything in Krishna consciousness is spiritualized. When we say 'Damodara month' instead of October-November, our mind immediately remembers child Krishna bound by the ropes of Mother Yashoda's love. By changing the names from material to spiritual, we change our consciousness from material to spiritual. This is the practical science of devotional life taught by our previous Acharyas."*`,
     },
+    'what-srila-prabhupada-said-about-dipavali': {
+        title: 'What Srila Prabhupada Said About Dipavali (Diwali)',
+        subTopic: 'The True Spiritual Significance of the Festival of Lights in the Gaudiya Vaishnava Siddhanta',
+        excerpt: 'Discover what His Divine Grace A. C. Bhaktivedanta Swami Prabhupada taught about Dipavali—from Mother Yashoda binding child Krishna as Damodara to Lord Ramacandra returning to Ayodhya, and how devotees celebrate it with pure devotion.',
+        highlights: [
+            'Damodara-lila took place on Dipavali Day',
+            'Lord Ramacandra returns to Ayodhya from exile',
+            'Sri Caitanya Mahaprabhu celebrated Dipavali in Puri',
+            'Temple celebrations: Lighting hundreds of ghee lamps',
+            'Vaishnava celebration vs. mundane material worship',
+            'Direct connection to Annakuta and Govardhana Puja',
+        ],
+        festivalName: 'Dipavali (Diwali)',
+        readTime: '9 min read',
+        scripturePramana: 'Srimad-Bhagavatam 10.9.1–2 (Purport), Sri Caitanya-caritamrta Madhya 15.36, Krishna Book Ch. 16, Srila Prabhupada Letters (1967, 1968)',
+        article: `## What Srila Prabhupada Said About Dipavali
+
+Across the world, millions of people celebrate Dipavali (Diwali), the festival of lights, with great joy, illumination, and festive treats. While many people celebrate it traditionally as a cultural or social occasion, His Divine Grace A. C. Bhaktivedanta Swami Prabhupada presented the profound, authentic spiritual truth of Dipavali based on the eternal authority of Vedic literature.
+
+Srila Prabhupada explained that for Vaishnavas, Dipavali is not a festival for seeking material prosperity or temporary worldly enjoyment. Rather, it is a deeply sacred occasion centered completely on pure devotion to the Supreme Personality of Godhead, Lord Sri Krishna, and His divine incarnations.
+
+---
+
+### 1. The Divine Heart of Dipavali: The Damodara-Lila
+
+Most people do not know that the most sweet and famous pastime of child Krishna—the **Damodara-lila**, where Mother Yashoda binds the Supreme Lord with the ropes of her pure maternal love—took place on the very day of Dipavali!
+
+In his purport to the *Srimad-Bhagavatam*, Canto 10, Chapter 9, Verses 1–2, Srila Prabhupada explains the exact timing of this pastime by quoting the great predecessor Acharyas, Srila Sanatana Goswami and Srila Visvanatha Cakravarti Thakura:
+
+\`\`\`text
+श्रीशुक उवाच
+एकदा गृहदासीषु यशोदा नन्दगेहिनी ।
+कर्मान्तरनियुक्तासु निर्ममन्थ स्वयं दधि ॥
+\`\`\`
+
+**Transliteration (IAST):**
+*śrī-śuka uvāca*  
+*ekadā gṛha-dāsīṣu yaśodā nanda-gehinī*  
+*karmāntara-niyuktāsu nirmamantha svayaṁ dadhi*
+
+**Word-for-Word Synonyms:**
+**śrī-śukaḥ uvāca** — Sri Sukadeva Goswami said, **ekadā** — once upon a time, **gṛha-dāsīṣu** — when all the maidservants of the household, **yaśodā** — Mother Yashoda, **nanda-gehinī** — the mistress of King Nanda's house, **karmāntara-niyuktāsu** — were engaged in other domestic chores, **nirmamantha** — churned, **svayam** — personally herself, **dadhi** — the yogurt.
+
+**Translation:**
+*"Sri Sukadeva Goswami said: One day, seeing that all her maidservants were engaged in other domestic chores, Mother Yashoda, the queen of Nanda Maharaja, decided to personally churn yogurt into butter for child Krishna."*
+
+In the purport, Srila Prabhupada writes:
+> *"According to Śrīla Viśvanātha Cakravartī Ṭhākura and Śrīla Sanātana Gosvāmī in the Vaiṣṇava-toṣaṇī, this incident took place on the day of Dīpāvalī (the festival of lamps). Mother Yaśodā was thinking, 'Today is Dīpāvalī, and everyone is busy with festival arrangements. The maidservants may not prepare butter carefully for Kṛṣṇa.' Therefore, early in the morning before sunrise, she personally took up the churning rod to make the finest butter for her son."*
+
+When baby Krishna drank her breast milk, saw the boiling milk overflowing on the stove, and then broke the yogurt pot when Mother Yashoda ran to attend to the milk, Mother Yashoda chased Him and bound Him to the wooden mortar. This wonderful pastime occurred on Dipavali day. Therefore, for devotees of Krishna, Dipavali is first and foremost the sacred celebration of **Sri Damodara**.
+
+---
+
+### 2. Lord Ramacandra's Glorious Return to Ayodhya
+
+Dipavali also commemorates the historic day when the Supreme Lord Ramacandra returned victorious to His capital, Ayodhya, after fourteen years of forest exile and the defeat of the demon king Ravana.
+
+In a letter to his disciple Hamsadutta dasa on October 10, 1968, Srila Prabhupada wrote:
+> *"Dipavali can be observed in the temple by lighting many candles and lamps. We can also offer nice prasadam to the Deities. On this day, Lord Ramacandra returned to His capital, Ayodhya, after fourteen years of exile, and King Bharata received Him back with great joy and illumination."*
+
+The citizens of Ayodhya were heartbroken during the Lord's fourteen years of absence. When Lord Rama finally returned, they illuminated every street, doorway, and rooftop with rows of glowing ghee lamps (*dīpa-āvalī*) to banish darkness and welcome the Lord of their hearts.
+
+In the *Krishna Book* (Volume 2, Chapter 16), Srila Prabhupada describes a similar celebration when Lord Krishna entered the city of Indraprastha:
+> *"The streets were washed and illuminated with rows of lamps, just as in the celebration of Dipavali, and every household welcomed the Supreme Lord with immense joy and love."*
+
+---
+
+### 3. Sri Caitanya Mahaprabhu Celebrated Dipavali in Jagannatha Puri
+
+In the *Sri Caitanya-caritamrta*, Madhya-lila, Chapter 15, Text 36, Srila Krishnadasa Kaviraja Goswami records that Sri Caitanya Mahaprabhu Himself regularly observed the Dipavali festival in the holy dhama of Jagannatha Puri along with His intimate associates:
+
+\`\`\`text
+रास-यात्रा दीपावली उत्थान-द्वादशी ।
+सब यात्रा प्रभु देखे लञा भक्त-दासी ॥
+\`\`\`
+
+**Transliteration (IAST):**
+*rāsa-yātrā dīpāvalī utthāna-dvādaśī*  
+*saba yātrā prabhu dekhe lañā bhakta-dāsī*
+
+**Word-for-Word Synonyms:**
+**rāsa-yātrā** — the festival of Rasa-lila, **dīpāvalī** — the Dipavali festival (festival of lamps), **utthāna-dvādaśī** — the festival of Utthana-dvadasi (awakening of Lord Vishnu), **saba yātrā** — all these festive occasions, **prabhu** — Sri Caitanya Mahaprabhu, **dekhe** — witnessed and observed, **lañā** — accompanied by, **bhakta-dāsī** — all the devotee-servants.
+
+**Translation:**
+*"Sri Caitanya Mahaprabhu attended all the grand festivals in Jagannatha Puri, such as the Rasa-yatra, the Dipavali festival, and Utthana-dvadasi, accompanied by all His intimate devotee-servants."*
+
+This confirms that Dipavali has always been an authentic, authorized festival observed by the Supreme Lord Sri Caitanya Mahaprabhu and the Gaudiya Vaishnava Acharyas.
+
+---
+
+### 4. How Srila Prabhupada Instructed Devotees to Celebrate Dipavali
+
+Srila Prabhupada gave practical, clear instructions to his disciples on how to celebrate Dipavali in temples and homes:
+
+1. **Illuminating the Temple:** Light hundreds of ghee lamps and candles around the temple altar and building, symbolizing the banishing of the darkness of ignorance by the light of pure devotion.
+2. **Offering Sumptuous Prasadam:** Prepare rich, first-class vegetarian feast preparations and offer them with love to Sri Sri Radha-Krishna and Lord Ramacandra, distributing sanctified food (*maha-prasadam*) liberally to all visitors.
+3. **Remembering the Lord's Pastimes:** Gather together to chant the Holy Names (*Hare Krishna Maha-Mantra*), sing the *Damodarashtakam*, and hear discussions about Lord Ramacandra's return to Ayodhya and Mother Yashoda's loving chastisement of baby Krishna.
+
+---
+
+### 5. Moving Beyond Mundane Wealth: Dipavali and Govardhana Puja
+
+In another important letter to his disciple Pradyumna dasa on October 17, 1967, Srila Prabhupada clarified the essential difference between the popular worldly observance of Diwali and the pure Vaishnava mood:
+> *"The Diwali ceremony is celebrated by the commercial community for material prosperity and worship of Goddess Lakshmi. But for Vaishnavas, Dipavali is connected directly with the next day's great festival, the **Annakūṭa** or **Govardhana Pūjā** ceremony."*
+
+Materialistic persons often approach Goddess Lakshmi during Diwali begging for bank balances, gold, and worldly prestige. However, Goddess Lakshmi is the eternal consort of Lord Narayana. She cannot stay where Narayana is forgotten. When people try to enjoy Lakshmi independently of Vishnu, that wealth becomes the cause of their bondage and pride.
+
+Vaishnavas worship Lakshmi in her original identity as the foremost eternal servant of the Supreme Lord. Devotees celebrate Dipavali by lighting lamps for Krishna and Rama, and they eagerly prepare for the supreme festival of Govardhana Puja on the following day, where thousands of wonderful food preparations are offered to the sacred hill of Govardhana, who is non-different from Sri Krishna Himself.
+
+---
+
+### 6. The Real Meaning of Light: Banishing the Darkness of Ignorance
+
+The Vedic scriptures teach:
+> **tamaso mā jyotir gamaya**  
+> *"Do not remain in darkness; go towards the eternal light of the spiritual world."*
+
+Srila Prabhupada explained that material life in this cosmic world is pitch dark because of our forgetfulness of God. The little earthen lamp (*diyā*) that we light on Dipavali is a reminder that the real light is **Krishna Consciousness**.
+
+When the lamp of pure devotion (*bhakti-dīpa*) is lit within our heart by chanting the Hare Krishna Maha-Mantra:
+> **Hare Krishna, Hare Krishna, Krishna Krishna, Hare Hare**  
+> **Hare Rama, Hare Rama, Rama Rama, Hare Hare**
+
+All the darkness of lust, anger, greed, and illusion is instantly destroyed, and the Supreme Lord Krishna—who is bound only by love—happily makes our heart His eternal home.`,
+    },
 };
 
