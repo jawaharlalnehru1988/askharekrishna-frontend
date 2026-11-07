@@ -20,7 +20,7 @@ In the contemporary world, festivals are often reduced to mere consumerism, fire
 ### 1. Linguistic & Scriptural Etymology
 
 The sacred word **Dīpāvalī** is formed by two Sanskrit words:
-* **Dīpa (दीप):** A glowing ghee or sesame oil lamp, symbolizing transcendental knowledge, purity, and spiritual illumination.
+* **Dīpa (दीप):** A glowing ghee or sesame oil lamp, offered as a direct devotional service to the Supreme Lord to remove the darkness of material ignorance.
 * **Āvalī (आवली):** A continuous row, garland, or unbroken line.
 
 Thus, **Dīpāvalī** literally translates to *"A continuous row of illuminated lamps."* It is not a festival of deafening explosions or toxic smoke, but a solemn and radiant celebration where rows of earthen lamps are placed to welcome the Supreme Lord and invite His auspicious presence into our homes and hearts.
@@ -56,7 +56,7 @@ Even if a person offers a lamp casually or without complete knowledge, Bhagavan 
 
 ---
 
-### 3. The Inner Spiritual Meaning: From Darkness to Light
+### 3. Dispelling the Darkness of Ignorance Through Krishna-Bhakti
 
 The *Brihadaranyaka Upanishad* (1.3.28) provides the famous Vedic prayer:
 
@@ -64,9 +64,13 @@ The *Brihadaranyaka Upanishad* (1.3.28) provides the famous Vedic prayer:
 > *tamaso mā jyotir gamaya*  
 > *"Do not remain in the darkness of ignorance; go to the transcendental light of spiritual realization."*
 
-Material existence is described in Shastra as an ocean of darkness (**tamaḥ**), where the conditioned soul misidentifies with the temporary material body and forgets its eternal nature as an unalloyed servant of Krishna. 
+Material existence is an ocean of darkness (**tamaḥ**), where the conditioned soul misidentifies with the temporary material body and forgets its eternal nature as the loving servant of Bhagavan Sri Krishna. In *Sri Caitanya-caritamrta* (Madhya-lila, Chapter 22, Verse 31), Sri Caitanya Mahaprabhu gives the definitive truth:
 
-The earthen vessel of the lamp represents our physical body; the pure ghee represents pure devotional sentiment (**bhakti-bhāva**); the cotton wick represents a fixed and focused mind; and the golden flame represents the living soul awakened to Krishna consciousness. When we offer this illuminated flame to Bhagavan, the darkness of material illusion (**avidyā**) is instantly dispelled.
+> **kṛṣṇa—sūrya-sama; māyā haya andhakāra**  
+> **yāhāṅ kṛṣṇa, tāhāṅ nāhi māyāra adhikāra**  
+> *"Krishna is compared to the brilliant sunshine, and maya (illusion) is compared to darkness. Wherever there is Krishna, there is no jurisdiction of darkness or illusion."*
+
+Offering a pure cow-ghee lamp to Bhagavan Sri Krishna during the sacred month of Kartika is not a mundane ritual or symbolic imagination. It is a direct, authorized limb of devotional service (*bhakti-sevā*) sanctioned by the Puranas. Just as the presence of light immediately dispels physical darkness without any separate effort, engaging in direct devotional service and offering a ghee lamp to Bhagavan Sri Krishna instantly burns away the accumulated reactions of millions of past sins and awakens unalloyed love of God.
 
 ---
 
@@ -165,7 +169,7 @@ Do not approach festivals with greedy motives to extract material wealth or outs
             'The 20-Day Chronology from Lanka to Ayodhya',
             'Pushpaka Vimana Route & Holy Stops',
             'Why Ayodhya Lit Lamps on Dark Amavasya',
-            'Welcoming Bhagavan Rama into the Heart',
+            'Commemorating Lord Rama’s Historic Homecoming as it is',
         ],
         article: `## The Triumphant Return of Lord Ramacandra
 
@@ -212,14 +216,18 @@ The *Valmiki Ramayana* (Yuddha-kanda, Sarga 128) describes the glorious era of *
 
 ---
 
-### 4. The Deep Spiritual Meaning for the Devotee
+### 4. Commemorating the Actual Historical Pastime as it is
 
-In the Gaudiya Vaishnava tradition, this historical pastime carries deep philosophical purport:
+In the Gaudiya Vaishnava sampradaya, Srila Prabhupada firmly taught that the narrations of the *Puranas* and *Itihasas* are actual historical, transcendental events (*līlā*), not allegories, metaphors, or psychological fables. Speculative interpretations—such as imagining Kurukshetra as the physical body, the horses as senses, or Ravana as vices—are Mayavada misconceptions that are strictly rejected by authentic Vaishnava Acharyas.
 
-* **Ayodhya** represents the pure, spiritual heart of the devotee.
-* When Bhagavan Rama is forgotten, our consciousness is in **exile**, wandering in the dark forest of material sense gratification, afflicted by the ten-headed demon Ravana (representing the ten senses running wild).
-* When we perform **Harinama-Sankirtana**, we invite Bhagavan Sri Ramacandra back into the Ayodhya of our heart.
-* The earthen lamps lit on Dipavali represent our prayers, love, and surrendered service. When these lamps are offered, all spiritual darkness, fear, and sorrow are dispelled forever by the radiant lotus feet of Lord Rama.`,
+Bhagavan Sri Ramacandra is the Supreme Personality of Godhead, and His return to Ayodhya is an eternal, factual pastime:
+
+* **Direct Celebration of the Pastime:** We commemorate the actual historical arrival of Bhagavan Sri Ramacandra, Mother Sita, and Lakshmana on Kartika Amavasya, following in the footsteps of the devoted residents of Ayodhya by illuminating our homes and temples with rows of pure ghee lamps.
+* **Hearing and Chanting (*Śravaṇaṁ Kīrtanam*):** Devotees assemble to hear and recite the authentic verses of *Valmiki Ramayana* (Yuddha-kanda) and the Puranas, rejoicing in the victory of the Supreme Lord over the demon Ravana.
+* **Chanting the Holy Names:** In this age of Kali, the most sublime way to welcome Bhagavan Sri Ramacandra is by chanting the Hare Krishna Maha-Mantra, which contains the divine names of both Krishna and Rama:
+  > **Hare Krishna, Hare Krishna, Krishna Krishna, Hare Hare**  
+  > **Hare Rama, Hare Rama, Rama Rama, Hare Hare**
+* **Praying for the Mercy of Exalted Servants:** Devotees pray for the eternal shelter of the lotus feet of Lord Ramacandra and seek the mercy of His exalted servants—Sri Hanumanji, Lakshmana, and Bharata Maharaja—who demonstrated the highest perfection of unalloyed devotional service (*dāsya-rasa* and *śaraṇāgati*).`,
     },
     'dipavali-narakasura-bhaumasura-vadha': {
         title: 'Dipavali and the Deliverance of Narakasura (Bhaumasura Vadha)',
@@ -299,10 +307,10 @@ In ancient Vedic culture, women who had been abducted and held captive by an ene
 
 Following the destruction of Narakasura, Bhagavan Krishna and His army took a ceremonial bath before sunrise to wash away the battle grime and celebrate the triumph of dharma. 
 
-To this day, devotees across India rise before dawn on **Naraka Chaturdashi**, apply aromatic sesame oil, and bathe in sanctified warm water (**Ganga-snana**). This bath represents:
-1. Spiritual rebirth and cleansing of past sinful reactions.
-2. Rejoicing in the deliverance of the 16,100 souls from the bondage of demonic illusion.
-3. Remembering that whenever dharma declines, the Supreme Lord descends to protect the righteous and destroy the wicked (*paritrāṇāya sādhūnāṁ vināśāya ca duṣkṛtām*).`,
+To this day, devotees across India rise before dawn on **Naraka Chaturdashi**, apply aromatic sesame oil, and bathe in sanctified warm water (**Ganga-snana**) in accordance with Shastra to:
+1. Purify the body and mind by remembering Mother Ganga and Bhagavan Sri Krishna, cleansing accumulated sins.
+2. Commemorate the historical deliverance of the 16,100 royal princesses from the clutches of the tyrannical demon Narakasura.
+3. Celebrate the eternal protection that the Supreme Lord bestows upon the universe and His surrendered devotees (*paritrāṇāya sādhūnāṁ vināśāya ca duṣkṛtām*).`,
     },
     'twelve-months-and-equivalent-vishnu-names': {
         title: 'The Twelve Sacred Months and Their Corresponding Holy Names of Lord Vishnu',
