@@ -165,6 +165,28 @@ export const FESTIVAL_ARTICLES: FestivalArticleItem[] = [
             bn: bnFestivalArticles['what-srila-prabhupada-said-about-dipavali'],
         },
     },
+    {
+        id: 7,
+        slug: 'why-vaishnava-calendar-dates-differ-from-smarta-panchang',
+        order: 7,
+        festival: 'Vaishnava Calendar',
+        festivalTamil: 'வைஷ்ணவ நாட்காட்டி',
+        readTime: '9 min read',
+        readTimeTamil: '9 நிமிட வாசிப்பு',
+        scripturePramana: 'Hari-bhakti-vilasa (Vilasa 12), Padma Purana, Skanda Purana, Surya Siddhanta',
+        scripturePramanaTamil: 'ஹரி பக்தி விலாசம் (விலாஸம் 12), பத்ம புராணம், ஸ்கந்த புராணம், சூர்ய சித்தாந்தம்',
+        imageUrl: '/images/festival-insights/why-vaishnava-calendar-dates-differ-smarta.jpg',
+        imageAlt: 'Astronomical calculations of Tithis, Arunodaya, and Mahadvadashi in the Gaudiya Vaishnava Calendar',
+        translations: {
+            en: enFestivalArticles['why-vaishnava-calendar-dates-differ-from-smarta-panchang'],
+            ta: taFestivalArticles['why-vaishnava-calendar-dates-differ-from-smarta-panchang'],
+            hi: hiFestivalArticles['why-vaishnava-calendar-dates-differ-from-smarta-panchang'],
+            te: teFestivalArticles['why-vaishnava-calendar-dates-differ-from-smarta-panchang'],
+            kn: knFestivalArticles['why-vaishnava-calendar-dates-differ-from-smarta-panchang'],
+            ml: mlFestivalArticles['why-vaishnava-calendar-dates-differ-from-smarta-panchang'],
+            bn: bnFestivalArticles['why-vaishnava-calendar-dates-differ-from-smarta-panchang'],
+        },
+    },
 ];
 
 export function getFestivalArticleBySlug(slugOrId: string): FestivalArticleItem | undefined {

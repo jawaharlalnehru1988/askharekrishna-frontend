@@ -11,8 +11,6 @@ import {
     X, 
     ArrowRight, 
     Home, 
-    ScrollText, 
-    CheckCircle2, 
     Flame,
 } from 'lucide-react';
 import { useLanguage } from '../providers/LanguageContext';
@@ -259,10 +257,9 @@ export default function FestivalInsightsSection() {
                         <p className="text-sm text-neutral-500">Try clearing your search query or switching filters.</p>
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {filteredArticles.map((item, idx) => {
                             const trans = item.translations[locale] || item.translations.en;
-                            const pramanaText = trans.scripturePramana || (locale === 'ta' ? item.scripturePramanaTamil : item.scripturePramana);
                             const readTimeText = trans.readTime || (locale === 'ta' ? item.readTimeTamil : item.readTime);
                             const festivalName = trans.festivalName || (locale === 'ta' ? item.festivalTamil : item.festival);
 
@@ -273,14 +270,14 @@ export default function FestivalInsightsSection() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ duration: 0.45, delay: idx * 0.08 }}
-                                    className="group relative flex flex-col justify-between rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1a1610] border border-neutral-200/90 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300"
+                                    className="group relative flex flex-col justify-between rounded-3xl p-5 bg-white dark:bg-[#1a1610] border border-neutral-200/90 dark:border-neutral-800 shadow-sm hover:shadow-xl hover:border-amber-500/50 transition-all duration-300"
                                 >
                                     <div>
                                         {/* Article Visual Painting Card */}
                                         {item.imageUrl && (
                                             <Link 
                                                 href={`/festival-insights/${item.id}?lang=${locale}`} 
-                                                className="block relative w-full aspect-[16/9] rounded-2xl overflow-hidden mb-5 bg-neutral-900 border border-amber-500/20 group-hover:border-amber-500/50 transition-colors shadow-sm"
+                                                className="block relative w-full aspect-[16/9] rounded-2xl overflow-hidden mb-4 bg-neutral-900 border border-amber-500/20 group-hover:border-amber-500/50 transition-colors shadow-sm"
                                             >
                                                 <img
                                                     src={item.imageUrl}
@@ -291,20 +288,20 @@ export default function FestivalInsightsSection() {
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent pointer-events-none" />
                                                 
                                                 {/* Top Badges */}
-                                                <div className="absolute top-3 left-3 flex items-center gap-2">
-                                                    <span className="text-xs font-black px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur-md text-amber-300 font-mono border border-amber-500/30">
+                                                <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                                                    <span className="text-[11px] font-black px-2 py-0.5 rounded-lg bg-black/70 backdrop-blur-md text-amber-300 font-mono border border-amber-500/30">
                                                         0{item.order}
                                                     </span>
-                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-black/70 backdrop-blur-md text-amber-300 border border-amber-500/30">
-                                                        <Flame size={12} className="text-amber-400 shrink-0" />
+                                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-black/70 backdrop-blur-md text-amber-300 border border-amber-500/30">
+                                                        <Flame size={11} className="text-amber-400 shrink-0" />
                                                         <span>{festivalName}</span>
                                                     </span>
                                                 </div>
 
                                                 {/* Bottom Reading Time */}
-                                                <div className="absolute bottom-3 right-3">
-                                                    <span className="inline-flex items-center gap-1.5 text-xs text-neutral-200 font-medium px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
-                                                        <Clock size={12} />
+                                                <div className="absolute bottom-2.5 right-2.5">
+                                                    <span className="inline-flex items-center gap-1 text-[11px] text-neutral-200 font-medium px-2 py-0.5 rounded-full bg-black/60 backdrop-blur-md border border-white/10">
+                                                        <Clock size={11} />
                                                         <span>{readTimeText}</span>
                                                     </span>
                                                 </div>
@@ -312,62 +309,36 @@ export default function FestivalInsightsSection() {
                                         )}
 
                                         {/* Article Title */}
-                                        <h2 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white tracking-tight group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug mb-2">
+                                        <h2 className="text-base sm:text-lg font-black text-neutral-900 dark:text-white tracking-tight group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors leading-snug mb-2 line-clamp-2">
                                             <Link href={`/festival-insights/${item.id}?lang=${locale}`}>
                                                 {trans.title}
                                             </Link>
                                         </h2>
 
                                         {/* Subtopic */}
-                                        <p className="text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-400 mb-3 flex items-center gap-1.5">
+                                        <p className="text-xs font-bold text-amber-700 dark:text-amber-400 mb-2.5 flex items-center gap-1.5 line-clamp-1">
                                             <span className="size-1.5 rounded-full bg-amber-500 shrink-0" />
                                             <span>{trans.subTopic}</span>
                                         </p>
 
                                         {/* Excerpt */}
-                                        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed mb-5 line-clamp-3">
+                                        <p className="text-xs text-neutral-600 dark:text-neutral-300 leading-relaxed mb-4 line-clamp-3">
                                             {trans.excerpt}
                                         </p>
-
-                                        {/* Scriptural Pramana Badge */}
-                                        <div className="mb-5 p-3 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200/60 dark:border-neutral-700/60 text-xs flex items-start gap-2.5">
-                                            <ScrollText size={15} className="text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
-                                            <div className="leading-snug">
-                                                <span className="font-bold text-neutral-700 dark:text-neutral-300 block mb-0.5">
-                                                    {l.pramanaTitle}:
-                                                </span>
-                                                <span className="text-neutral-600 dark:text-neutral-400 italic">
-                                                    {pramanaText}
-                                                </span>
-                                            </div>
-                                        </div>
-
-                                        {/* Key Highlights / Pillars */}
-                                        <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-6">
-                                            {trans.highlights.map((highlight, hIdx) => (
-                                                <span
-                                                    key={hIdx}
-                                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-neutral-100/90 dark:bg-neutral-800/90 border border-neutral-200/60 dark:border-neutral-700/60 text-[11px] font-semibold text-neutral-700 dark:text-neutral-300"
-                                                >
-                                                    <CheckCircle2 size={11} className="text-emerald-500 shrink-0" />
-                                                    <span>{highlight}</span>
-                                                </span>
-                                            ))}
-                                        </div>
                                     </div>
 
                                     {/* Footer Action */}
-                                    <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between">
+                                    <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between mt-auto">
                                         <Link
                                             href={`/festival-insights/${item.id}?lang=${locale}`}
-                                            className="inline-flex items-center gap-2 text-sm font-bold text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors group-hover:translate-x-1 transition-transform"
+                                            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300 transition-colors group-hover:translate-x-1 transition-transform"
                                         >
                                             <span>{l.readArticle}</span>
-                                            <ArrowRight size={16} />
+                                            <ArrowRight size={14} />
                                         </Link>
 
-                                        <div className="w-8 h-8 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-600 dark:text-neutral-300 group-hover:bg-amber-500 group-hover:text-white transition-all shadow-sm">
-                                            <ArrowRight size={14} />
+                                        <div className="w-7 h-7 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center text-neutral-600 dark:text-neutral-300 group-hover:bg-amber-500 group-hover:text-white transition-all shadow-sm">
+                                            <ArrowRight size={12} />
                                         </div>
                                     </div>
                                 </motion.article>
