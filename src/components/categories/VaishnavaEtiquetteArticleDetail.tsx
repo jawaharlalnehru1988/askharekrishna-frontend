@@ -178,6 +178,23 @@ export default function VaishnavaEtiquetteArticleDetail({ slug, initialArticle, 
     const [copiedText, setCopiedText] = useState(false);
     const [isShareModalOpen, setIsShareModalOpen] = useState(false);
 
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            if ('scrollRestoration' in window.history) {
+                window.history.scrollRestoration = 'manual';
+            }
+            if (!window.location.hash) {
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            }
+        }
+    }, [slug]);
+
+    useEffect(() => {
+        if (article && typeof window !== 'undefined' && !window.location.hash) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
+    }, [article?.id]);
+
     const s = shareLabels[locale] || shareLabels.en;
     const n = navLabels[locale] || navLabels.en;
 

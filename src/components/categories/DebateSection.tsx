@@ -39,6 +39,9 @@ const ensureAbsoluteUrl = (path: string | null | undefined): string => {
     if (path.includes('127.0.0.1') || path.includes('localhost')) {
         return path.replace(/^https?:\/\/[^/]+/, 'https://api.askharekrishna.com');
     }
+    if (path.startsWith('http://api.askharekrishna.com')) {
+        return path.replace('http://api.askharekrishna.com', 'https://api.askharekrishna.com');
+    }
     if (path.startsWith('http://') || path.startsWith('https://')) return path;
     const clean = path.startsWith('/') ? path : `/${path}`;
     if (!clean.startsWith('/media/')) {

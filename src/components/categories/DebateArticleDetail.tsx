@@ -213,18 +213,50 @@ function getHeadingIds(text: string): string[] {
     return Array.from(new Set([cleanId, strippedId].filter(Boolean)));
 }
 
-export default function DebateArticleDetail({ slug }: { slug: string }) {
+export interface DebateArticleDetailProps {
+    slug: string;
+    initialArticle?: DebateArticle | null;
+    initialCategoryName?: string;
+    initialCategoryImage?: string | null;
+    initialCategoryId?: number | null;
+}
+
+export default function DebateArticleDetail({
+    slug,
+    initialArticle,
+    initialCategoryName,
+    initialCategoryImage,
+    initialCategoryId,
+}: DebateArticleDetailProps) {
     const { locale } = useLanguage();
-    const [article, setArticle] = useState<DebateArticle | null>(null);
-    const [categoryName, setCategoryName] = useState<string>('');
-    const [categoryImage, setCategoryImage] = useState<string | null>(null);
-    const [categoryId, setCategoryId] = useState<number | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [article, setArticle] = useState<DebateArticle | null>(initialArticle || null);
+    const [categoryName, setCategoryName] = useState<string>(initialCategoryName || '');
+    const [categoryImage, setCategoryImage] = useState<string | null>(initialCategoryImage || null);
+    const [categoryId, setCategoryId] = useState<number | null>(initialCategoryId || null);
+    const [loading, setLoading] = useState(!initialArticle);
     const [showScrollTop, setShowScrollTop] = useState(false);
     const [copiedText, setCopiedText] = useState(false);
     const [copiedLink, setCopiedLink] = useState(false);
     const [isShareModalOpen, setIsShareModalOpen] = useState(false);
     const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+
+    // Disable automatic browser scroll restoration on refresh and ensure viewport starts at the top
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            if ('scrollRestoration' in window.history) {
+                window.history.scrollRestoration = 'manual';
+            }
+            if (!window.location.hash) {
+                window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            }
+        }
+    }, [slug]);
+
+    useEffect(() => {
+        if (article && typeof window !== 'undefined' && !window.location.hash) {
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        }
+    }, [article?.id]);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -240,8 +272,11 @@ export default function DebateArticleDetail({ slug }: { slug: string }) {
 
     useEffect(() => {
         const fetchArticle = async () => {
-            try {
+            const hasInitialMatch = initialArticle && (initialArticle.slug === slug || initialArticle.id?.toString() === slug);
+            if (!hasInitialMatch) {
                 setLoading(true);
+            }
+            try {
                 const response = await axios.get(`https://api.askharekrishna.com/api/v1/debate/articles/?language=${locale}&slug=${slug}`);
                 const data = Array.isArray(response.data) ? response.data : (response.data.results || []);
                 
@@ -280,10 +315,14 @@ export default function DebateArticleDetail({ slug }: { slug: string }) {
                     }
                 }
 
-                setArticle(foundArticle);
-                setCategoryName(foundCatName);
-                setCategoryImage(foundCatImage);
-                setCategoryId(foundCatId);
+                if (foundArticle) {
+                    setArticle(foundArticle);
+                    setCategoryName(foundCatName);
+                    setCategoryImage(foundCatImage);
+                    setCategoryId(foundCatId);
+                } else if (!initialArticle) {
+                    setArticle(null);
+                }
 
                 if (foundArticle && typeof window !== 'undefined') {
                     try {

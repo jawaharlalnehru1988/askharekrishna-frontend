@@ -40,6 +40,7 @@ async function fetchDebateArticleBySlug(slug: string, locale: string) {
                             article: match,
                             categoryName: cat.name || '',
                             categoryImage: cat.image || null,
+                            categoryId: cat.id || null,
                         };
                     }
                 }
@@ -66,6 +67,7 @@ async function fetchDebateArticleBySlug(slug: string, locale: string) {
                                 article: match,
                                 categoryName: cat.name || '',
                                 categoryImage: cat.image || null,
+                                categoryId: cat.id || null,
                             };
                         }
                     }
@@ -201,7 +203,13 @@ export default async function DebateArticlePage({
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
                 />
             )}
-            <DebateArticleDetail slug={slug} />
+            <DebateArticleDetail 
+                slug={slug}
+                initialArticle={result?.article as any || null}
+                initialCategoryName={result?.categoryName || ''}
+                initialCategoryImage={result?.categoryImage || null}
+                initialCategoryId={result?.categoryId || null}
+            />
         </Layout>
     );
 }
