@@ -50,20 +50,20 @@ export function LanguageSwitcher() {
 
     return (
         <div
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border-light dark:border-border-dark text-xs font-bold transition-colors ${
+            className={`shrink-0 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-border-light dark:border-neutral-700 bg-white/80 dark:bg-[#1a150c] text-xs font-bold text-text-main dark:text-white transition-colors ${
                 isNavigating 
                 ? 'opacity-50 cursor-not-allowed bg-surface-light dark:bg-surface-dark' 
-                : 'hover:bg-surface-light dark:hover:bg-surface-dark'
+                : 'hover:bg-surface-light dark:hover:bg-neutral-800 hover:border-primary/40'
             }`}
         >
-            <span className={`material-symbols-outlined text-sm ${isNavigating ? 'animate-spin' : ''}`}>
+            <span aria-hidden="true" className={`material-symbols-outlined text-base text-primary ${isNavigating ? 'animate-spin' : ''}`}>
                 {isNavigating ? 'progress_activity' : 'language'}
             </span>
             <select
                 value={locale}
                 disabled={isNavigating}
                 onChange={(e) => switchLanguage(e.target.value as Locale)}
-                className="bg-transparent text-xs font-bold outline-none cursor-pointer text-text-main dark:text-text-main"
+                className="bg-transparent text-xs font-bold outline-none cursor-pointer text-text-main dark:text-white pr-1"
                 aria-label="Select language"
             >
                 <option value="en" className="text-black bg-white">English</option>

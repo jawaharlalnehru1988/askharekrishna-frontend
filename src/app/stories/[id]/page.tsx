@@ -362,27 +362,43 @@ export default async function StoryArticlePage({
                 </div>
 
                 {/* Navigation at bottom */}
-                <div className="mt-12 flex flex-wrap justify-between gap-4">
-                    {prevStory ? (
-                        <Link
-                            href={`/stories/${prevStory.id}?lang=${locale}`}
-                            className="px-6 py-4 bg-background-light dark:bg-[#332d21] border border-border-light dark:border-neutral-800 rounded-2xl font-bold flex items-center gap-2 hover:bg-white dark:hover:bg-[#3e3729] transition-all shadow-sm"
-                        >
-                            <ChevronLeft size={20} />
-                            {s?.prevStory || (locale === 'ta' ? 'முந்தைய கதை' : 'Previous')}
-                        </Link>
-                    ) : <div />}
-                    
-                    {nextStory && (
-                        <Link
-                            href={`/stories/${nextStory.id}?lang=${locale}`}
-                            className="px-6 py-4 bg-primary text-black rounded-2xl font-bold flex items-center gap-2 hover:bg-primary/90 transition-all shadow-sm"
-                        >
-                            {s?.nextStory || (locale === 'ta' ? 'அடுத்த கதை' : 'Next Story')}
-                            <ChevronLeft size={20} className="rotate-180" />
-                        </Link>
-                    )}
-                </div>
+                {(prevStory || nextStory) && (
+                    <nav aria-label="Story Navigation" className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {prevStory ? (
+                            <Link
+                                href={`/stories/${prevStory.id}?lang=${locale}`}
+                                className="group flex flex-col justify-between p-5 bg-white dark:bg-[#2a2418] border border-[#e7dfcf] dark:border-neutral-800 hover:border-primary/60 dark:hover:border-primary/60 rounded-2xl transition-all duration-200 shadow-sm hover:shadow-md text-left"
+                            >
+                                <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-text-muted group-hover:text-primary transition-colors mb-2">
+                                    <ChevronLeft size={16} aria-hidden="true" className="shrink-0 group-hover:-translate-x-0.5 transition-transform" />
+                                    <span>{s?.prevStory || (locale === 'ta' ? 'முந்தைய கதை' : 'Previous Story')}</span>
+                                </div>
+                                <span className="text-sm md:text-base font-bold text-text-main dark:text-white group-hover:text-primary transition-colors line-clamp-2">
+                                    {prevStory.subTopic}
+                                </span>
+                            </Link>
+                        ) : (
+                            <div className="hidden sm:block" />
+                        )}
+
+                        {nextStory ? (
+                            <Link
+                                href={`/stories/${nextStory.id}?lang=${locale}`}
+                                className="group flex flex-col justify-between p-5 bg-primary/10 dark:bg-primary/15 border border-primary/30 hover:border-primary hover:bg-primary/15 dark:hover:bg-primary/20 rounded-2xl transition-all duration-200 shadow-sm hover:shadow-md text-right sm:col-start-2"
+                            >
+                                <div className="flex items-center justify-end gap-1.5 text-xs font-bold uppercase tracking-wider text-primary mb-2">
+                                    <span>{s?.nextStory || (locale === 'ta' ? 'அடுத்த கதை' : 'Next Story')}</span>
+                                    <ChevronLeft size={16} aria-hidden="true" className="rotate-180 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                                </div>
+                                <span className="text-sm md:text-base font-bold text-text-main dark:text-white group-hover:text-primary transition-colors line-clamp-2">
+                                    {nextStory.subTopic}
+                                </span>
+                            </Link>
+                        ) : (
+                            <div className="hidden sm:block" />
+                        )}
+                    </nav>
+                )}
             </main>
             <Footer />
         </div>

@@ -13,6 +13,37 @@ const WHATSAPP_COMMUNITY_CHANNELS: Partial<Record<Locale, string>> = {
 
 const DEFAULT_WHATSAPP_COMMUNITY_CHANNEL = WHATSAPP_COMMUNITY_CHANNELS.en;
 
+const SHARE_LABELS: Record<string, { title: string; subtitle: string }> = {
+  ta: {
+    title: 'கட்டுரையைப் பகிர்க',
+    subtitle: 'வாட்ஸ்அப் அல்லது பிற செயலிகளில் பகிர்க',
+  },
+  en: {
+    title: 'Share this article',
+    subtitle: 'Share via WhatsApp or any app',
+  },
+  hi: {
+    title: 'लेख साझा करें',
+    subtitle: 'व्हाट्सएप या किसी भी ऐप पर साझा करें',
+  },
+  te: {
+    title: 'ఈ వ్యాసాన్ని పంచుకోండి',
+    subtitle: 'వాట్సాప్ లేదా ఏదైనా యాప్ ద్వారా పంచుకోండి',
+  },
+  kn: {
+    title: 'ಲೇಖನವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ',
+    subtitle: 'ವಾಟ್ಸಾಪ್ ಅಥವಾ ಯಾವುದೇ ಆ್ಯಪ್ ಮೂಲಕ ಹಂಚಿಕೊಳ್ಳಿ',
+  },
+  ml: {
+    title: 'ലേഖനം പങ്കിടുക',
+    subtitle: 'വാട്ട്‌സ്ആപ്പ് വഴിയോ മറ്റ് ആപ്പുകളിലോ പങ്കിടുക',
+  },
+  bn: {
+    title: 'নিবন্ধটি শেয়ার করুন',
+    subtitle: 'হোয়াটসঅ্যাপ বা যেকোনো অ্যাপের মাধ্যমে শেয়ার করুন',
+  },
+};
+
 function resolveLocaleFromHostname(hostname: string): Locale | null {
   const lowerHost = hostname.toLowerCase();
 
@@ -34,14 +65,16 @@ export const WhatsAppButton = () => {
   const pathname = usePathname();
   const { locale, dictionary } = useLanguage();
 
-  const isDebatePage = Boolean(pathname?.startsWith('/debate/') && pathname.split('/').filter(Boolean).length >= 2);
-  const isStoriesPage = Boolean(pathname?.startsWith('/stories/') && pathname.split('/').filter(Boolean).length >= 2);
-  const isRitvikPage = Boolean(pathname?.startsWith('/ritvik-system/') && pathname.split('/').filter(Boolean).length >= 2);
-  const isPoojaPage = Boolean(pathname?.startsWith('/pooja-vidhis/') && pathname.split('/').filter(Boolean).length >= 2);
-  const isCalendarPage = Boolean(pathname?.startsWith('/vaishnava-calendar/') && pathname.split('/').filter(Boolean).length >= 2);
-  const isEtiquettePage = Boolean(pathname?.startsWith('/vaishnava-etiquettes/') && pathname.split('/').filter(Boolean).length >= 2);
-  const isFestivalPage = Boolean(pathname?.startsWith('/festival-insights/') && pathname.split('/').filter(Boolean).length >= 2);
-  const isArticlePage = isDebatePage || isStoriesPage || isRitvikPage || isPoojaPage || isCalendarPage || isEtiquettePage || isFestivalPage;
+  const isDebatePage = Boolean(pathname?.startsWith('/debate'));
+  const isStoriesPage = Boolean(pathname?.startsWith('/stories'));
+  const isRitvikPage = Boolean(pathname?.startsWith('/ritvik-system'));
+  const isPoojaPage = Boolean(pathname?.startsWith('/pooja-vidhis'));
+  const isCalendarPage = Boolean(pathname?.startsWith('/vaishnava-calendar'));
+  const isEtiquettePage = Boolean(pathname?.startsWith('/vaishnava-etiquettes'));
+  const isFestivalPage = Boolean(pathname?.startsWith('/festival-insights'));
+  const isGitaPage = Boolean(pathname?.startsWith('/bhagavad-gita'));
+  const isBabyNamesPage = Boolean(pathname?.startsWith('/baby-names'));
+  const isArticlePage = isDebatePage || isStoriesPage || isRitvikPage || isPoojaPage || isCalendarPage || isEtiquettePage || isFestivalPage || isGitaPage || isBabyNamesPage;
 
   const effectiveLocale = hostnameLocale || locale;
   const communityChannelUrl = WHATSAPP_COMMUNITY_CHANNELS[effectiveLocale] || DEFAULT_WHATSAPP_COMMUNITY_CHANNEL;
@@ -51,7 +84,7 @@ export const WhatsAppButton = () => {
     setHostnameLocale(resolveLocaleFromHostname(window.location.hostname));
   }, []);
 
-  const handleShareClick = (e: React.MouseEvent) => {
+  const handleShareClick = async (e: React.MouseEvent) => {
     e.preventDefault();
     const title = document.querySelector('h1')?.textContent?.trim() || 'this article';
     let url = typeof window !== 'undefined' ? window.location.href : '';
@@ -63,6 +96,22 @@ export const WhatsAppButton = () => {
     }
     const readText = dictionary?.common?.read || (locale === 'ta' ? 'படிக்க:' : 'Read');
     const text = `${readText} ${title}: \n${url}`;
+
+    // Prefer native Web Share API so users can share through any app (WhatsApp, Telegram, etc.)
+    if (typeof navigator !== 'undefined' && navigator.share) {
+      try {
+        await navigator.share({
+          title,
+          text: `${readText} ${title}:`,
+          url,
+        });
+        return;
+      } catch (err: any) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+
+    // Fallback to WhatsApp
     const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
@@ -128,8 +177,10 @@ export const WhatsAppButton = () => {
               <Share2 size={20} />
             </div>
             <div className="flex flex-col">
-              <span className="text-sm font-bold">Share this article</span>
-              <span className="text-[10px] text-text-muted opacity-60 font-medium">Send via WhatsApp</span>
+              <span className="text-sm font-bold">{SHARE_LABELS[effectiveLocale]?.title || 'Share this article'}</span>
+              <span className="text-[10px] text-text-muted opacity-60 font-medium">
+                {SHARE_LABELS[effectiveLocale]?.subtitle || 'Share via WhatsApp or any app'}
+              </span>
             </div>
           </button>
         )}

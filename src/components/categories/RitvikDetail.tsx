@@ -2,14 +2,14 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import axios from 'axios';
-import { 
-    Loader2, 
-    ArrowLeft, 
-    Share2, 
-    ChevronLeft, 
-    ChevronRight, 
-    Copy, 
-    Check, 
+import {
+    Loader2,
+    ArrowLeft,
+    Share2,
+    ChevronLeft,
+    ChevronRight,
+    Copy,
+    Check,
     BookOpen,
     ArrowUp,
     Volume2
@@ -52,11 +52,47 @@ interface RitvikDetailProps {
 const navLabels: Record<string, { prev: string; next: string; backToIndex: string }> = {
     en: { prev: 'Previous Question', next: 'Next Question', backToIndex: 'All Questions & Overview' },
     ta: { prev: 'முந்தைய கேள்வி', next: 'அடுத்த கேள்வி', backToIndex: 'அனைத்து வினாக்களும் முன்னுரையும்' },
+    kn: { prev: 'ಹಿಂದಿನ ಪ್ರಶ್ನೆ', next: 'ಮುಂದಿನ ಪ್ರಶ್ನೆ', backToIndex: 'ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳು ಮತ್ತು ಮುನ್ನುಡಿ' },
+    hi: { prev: 'पिछला प्रश्न', next: 'अगला प्रश्न', backToIndex: 'सभी प्रश्न और प्रस्तावना' },
+    te: { prev: 'మునుపటి ప్రశ్న', next: 'తరువాతి ప్రశ్న', backToIndex: 'అన్ని ప్రశ్నలు మరియు పరిచయం' },
+    ml: { prev: 'മുമ്പത്തെ ചോദ്യം', next: 'അടുത്ത ചോദ്യം', backToIndex: 'എല്ലാ ചോദ്യങ്ങളും ആമുഖവും' },
+    bn: { prev: 'পূর্ববর্তী প্রশ্ন', next: 'পরবর্তী প্রশ্ন', backToIndex: 'সকল প্রশ্ন ও ভূমিকা' },
 };
+
+function normalizeMarkdown(content: string): string {
+    if (!content) return '';
+    const lines = content.split('\n');
+    const newLines: string[] = [];
+    let inCode = false;
+    let fenceIndent = 0;
+    for (const line of lines) {
+        const stripped = line.trim();
+        if (stripped.startsWith('```')) {
+            if (!inCode) {
+                inCode = true;
+                fenceIndent = line.length - line.trimStart().length;
+            } else {
+                inCode = false;
+                fenceIndent = 0;
+            }
+            newLines.push(line);
+        } else if (inCode) {
+            const currentIndent = line.length - line.trimStart().length;
+            if (line.trim().length > 0 && currentIndent < fenceIndent) {
+                newLines.push(' '.repeat(fenceIndent) + line.trimStart());
+            } else {
+                newLines.push(line);
+            }
+        } else {
+            newLines.push(line);
+        }
+    }
+    return newLines.join('\n');
+}
 
 export default function RitvikDetail({ slug }: RitvikDetailProps) {
     const { locale } = useLanguage();
-    const currentLang = locale === 'ta' ? 'ta' : 'en';
+    const currentLang = ['ta', 'kn', 'hi', 'te', 'ml', 'bn'].includes(locale) ? locale : 'en';
 
     const [question, setQuestion] = useState<QuestionDetail | null>(null);
     const [allQuestions, setAllQuestions] = useState<QuestionNav[]>([]);
@@ -105,6 +141,10 @@ export default function RitvikDetail({ slug }: RitvikDetailProps) {
     const currentIndex = useMemo(() => {
         return allQuestions.findIndex(q => q.slug === slug);
     }, [allQuestions, slug]);
+
+    const cleanAnswer = useMemo(() => {
+        return normalizeMarkdown(question?.answer || '');
+    }, [question?.answer]);
 
     const prevQuestion = currentIndex > 0 ? allQuestions[currentIndex - 1] : null;
     const nextQuestion = currentIndex !== -1 && currentIndex < allQuestions.length - 1 ? allQuestions[currentIndex + 1] : null;
@@ -195,7 +235,7 @@ export default function RitvikDetail({ slug }: RitvikDetailProps) {
             {/* Section Tag & Question Title */}
             <div className="mb-6">
                 <span className="inline-block px-3 py-1 text-xs font-black tracking-wider uppercase bg-primary/10 text-primary rounded-full mb-3">
-                    {question.section?.title || (question.section?.section_number === 0 ? (currentLang === 'ta' ? 'முன்னுரை' : 'Introduction') : `Section ${question.section?.section_number}`)}
+                    {question.section?.title || (question.section?.section_number === 0 ? (currentLang === 'ta' ? 'முன்னுரை' : (currentLang === 'kn' ? 'ಮುನ್ನುಡಿ' : (currentLang === 'hi' ? 'प्रस्तावना' : (currentLang === 'te' ? 'పరిచయం' : 'Introduction')))) : `Section ${question.section?.section_number}`)}
                 </span>
                 <div className="flex items-baseline gap-3 mb-2">
                     <span className="text-2xl sm:text-3xl font-extrabold text-primary font-mono shrink-0">
@@ -214,7 +254,7 @@ export default function RitvikDetail({ slug }: RitvikDetailProps) {
                         <Volume2 className="w-4 h-4" />
                         <span>Audio Discourse</span>
                     </div>
-                    <AudioPlayer 
+                    <AudioPlayer
                         url={question.audioPath.startsWith('http') ? question.audioPath : `https://api.askharekrishna.com${question.audioPath.startsWith('/') ? '' : '/'}${question.audioPath}`}
                         title={question.question}
                     />
@@ -248,7 +288,7 @@ export default function RitvikDetail({ slug }: RitvikDetailProps) {
                         strong: ({ node, ...props }) => <strong className="font-bold text-text-main dark:text-white" {...props} />,
                     }}
                 >
-                    {question.answer}
+                    {cleanAnswer}
                 </ReactMarkdown>
             </div>
 

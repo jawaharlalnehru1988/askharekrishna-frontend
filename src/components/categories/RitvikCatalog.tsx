@@ -43,7 +43,7 @@ interface RitvikQuestionItem {
 
 export default function RitvikCatalog() {
     const { locale } = useLanguage();
-    const currentLang = locale === 'ta' ? 'ta' : 'en';
+    const currentLang = ['ta', 'kn', 'hi', 'te', 'ml', 'bn'].includes(locale) ? locale : 'en';
 
     const [sections, setSections] = useState<RitvikSectionItem[]>([]);
     const [questions, setQuestions] = useState<RitvikQuestionItem[]>([]);

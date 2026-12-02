@@ -5,6 +5,7 @@ import { headers } from 'next/headers';
 import { getDictionary, Locale } from '@/lib/dictionaries';
 import { HomeHero } from '@/components/home/HomeHero';
 import LanguageSelectorBanner from '@/components/home/LanguageSelectorBanner';
+import { ProgramAnnouncementsSection } from '@/components/home/ProgramAnnouncementsSection';
 import TopicCategoriesSection from '@/components/home/TopicCategoriesSection';
 import { StoriesCarousel } from '@/components/home/StoriesCarousel';
 import { DebateCarousel } from '@/components/home/DebateCarousel';
@@ -27,6 +28,8 @@ export default async function Home() {
       <HomeHero h={h} />
 
       <LanguageSelectorBanner />
+
+      <ProgramAnnouncementsSection />
 
       <TopicCategoriesSection />
 

@@ -46,10 +46,13 @@ export function SubscriberFormModal({
   const [mounted, setMounted] = useState(false);
   const [subscriberForm, setSubscriberForm] = useState({
     name: '',
+    email: '',
     phone_number: '',
     place: '',
   });
-  const [activeMode, setActiveMode] = useState<'google' | 'phone-login' | 'subscribe'>('google');
+  const [activeMode, setActiveMode] = useState<'google' | 'phone-login' | 'subscribe'>(
+    mode === 'subscribe' ? 'subscribe' : 'google'
+  );
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
@@ -62,19 +65,21 @@ export function SubscriberFormModal({
   useEffect(() => {
     if (!open || typeof window === 'undefined') return;
 
-    const savedPhone = window.localStorage.getItem(SUBSCRIBER_PHONE_KEY);
-    const savedName = window.localStorage.getItem(SUBSCRIBER_NAME_KEY);
+    const savedPhone = window.localStorage.getItem(SUBSCRIBER_PHONE_KEY) || '';
+    const savedName = window.localStorage.getItem(SUBSCRIBER_NAME_KEY) || '';
+    const savedEmail = window.localStorage.getItem(SUBSCRIBER_EMAIL_KEY) || '';
     const savedPersisted = persistKey ? window.localStorage.getItem(persistKey) === '1' : false;
 
     setSubscriberForm((current) => ({
       ...current,
       phone_number: savedPhone || current.phone_number,
       name: savedName || current.name,
+      email: savedEmail || current.email,
     }));
-    setSuccess(savedPersisted);
+    setSuccess(savedPersisted && Boolean(savedPhone));
     setError(null);
-    setActiveMode('google');
-  }, [open, persistKey]);
+    setActiveMode(mode === 'subscribe' ? 'subscribe' : 'google');
+  }, [open, persistKey, mode]);
 
   const handleGoogleSuccess = async (credentialResponse: any) => {
     if (!credentialResponse?.credential) return;
@@ -97,19 +102,37 @@ export function SubscriberFormModal({
       });
 
       const subscriber = response.data;
+      const savedPhone = (subscriber?.phone_number || '').trim();
       if (typeof window !== 'undefined') {
         if (email) window.localStorage.setItem(SUBSCRIBER_EMAIL_KEY, email);
         if (name) window.localStorage.setItem(SUBSCRIBER_NAME_KEY, name);
         if (picture) window.localStorage.setItem(SUBSCRIBER_PICTURE_KEY, picture);
-        if (subscriber?.phone_number) {
-          window.localStorage.setItem(SUBSCRIBER_PHONE_KEY, subscriber.phone_number);
-        }
-        if (persistKey) {
-          window.localStorage.setItem(persistKey, '1');
+        if (savedPhone) {
+          window.localStorage.setItem(SUBSCRIBER_PHONE_KEY, savedPhone);
         }
         window.dispatchEvent(new Event('subscriber-updated'));
       }
 
+      // Require phone/WhatsApp number before completing subscription
+      if (!savedPhone) {
+        setSubscriberForm((current) => ({
+          ...current,
+          name: name || subscriber?.name || current.name,
+          email: email || subscriber?.email || current.email,
+          place: subscriber?.place || current.place,
+        }));
+        setActiveMode('subscribe');
+        setError(
+          locale === 'ta'
+            ? 'தொடர உங்கள் தொலைபேசி அல்லது வாட்ஸ்அப் எண்ணை கட்டாயம் உள்ளிடவும்.'
+            : 'Please enter your Phone or WhatsApp number to complete registration.',
+        );
+        return;
+      }
+
+      if (typeof window !== 'undefined' && persistKey) {
+        window.localStorage.setItem(persistKey, '1');
+      }
       onSuccess?.();
       setSuccess(true);
     } catch (err: any) {
@@ -127,13 +150,30 @@ export function SubscriberFormModal({
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError(null);
+
+    const cleanedPhone = subscriberForm.phone_number.trim();
+    const digits = cleanedPhone.replace(/\D/g, '');
+    if (digits.length < 10) {
+      setError(
+        locale === 'ta'
+          ? 'தயவுசெய்து சரியான 10 இலக்க தொலைபேசி அல்லது வாட்ஸ்அப் எண்ணை உள்ளிடவும்.'
+          : 'Please enter a valid Phone or WhatsApp number (at least 10 digits).',
+      );
+      return;
+    }
+
     setSubmitting(true);
 
     try {
-      const payload = {
-        ...subscriberForm,
+      const payload: Record<string, string> = {
+        name: subscriberForm.name.trim(),
+        phone_number: cleanedPhone,
+        place: subscriberForm.place.trim(),
         language: locale,
       };
+      if (subscriberForm.email.trim()) {
+        payload.email = subscriberForm.email.trim();
+      }
 
       await axios.post(`${API_BASE_URL}/subscribers/`, payload, {
         headers: {
@@ -142,8 +182,11 @@ export function SubscriberFormModal({
       });
 
       if (typeof window !== 'undefined') {
-        window.localStorage.setItem(SUBSCRIBER_PHONE_KEY, subscriberForm.phone_number);
+        window.localStorage.setItem(SUBSCRIBER_PHONE_KEY, cleanedPhone);
         window.localStorage.setItem(SUBSCRIBER_NAME_KEY, subscriberForm.name.trim());
+        if (subscriberForm.email.trim()) {
+          window.localStorage.setItem(SUBSCRIBER_EMAIL_KEY, subscriberForm.email.trim());
+        }
         if (persistKey) {
           window.localStorage.setItem(persistKey, '1');
         }
@@ -156,8 +199,8 @@ export function SubscriberFormModal({
       console.error('Subscriber save failed:', submitError);
       setError(
         locale === 'ta'
-          ? 'இலவச சந்தா பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.'
-          : 'Failed to save your details. Please try again.',
+          ? 'இலவச சந்தா பதிவு செய்ய முடியவில்லை. சரியான தொலைபேசி/வாட்ஸ்அப் எண்ணை சரிபார்த்து மீண்டும் முயற்சிக்கவும்.'
+          : 'Failed to save your details. Please check your phone/WhatsApp number and try again.',
       );
     } finally {
       setSubmitting(false);
@@ -366,13 +409,15 @@ export function SubscriberFormModal({
 
             <div>
               <label className="block text-sm font-bold text-text-main dark:text-white mb-2">
-                {locale === 'ta' ? 'தொலைபேசி எண்' : 'Phone Number'}
+                {locale === 'ta' ? 'தொலைபேசி / வாட்ஸ்அப் எண் *' : 'Phone / WhatsApp Number *'}
               </label>
               <input
+                type="tel"
+                inputMode="tel"
                 value={subscriberForm.phone_number}
                 onChange={(e) => setSubscriberForm((current) => ({ ...current, phone_number: e.target.value }))}
                 className="w-full rounded-2xl border border-gray-200 dark:border-neutral-800 bg-transparent px-4 py-3 outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
-                placeholder={locale === 'ta' ? 'உங்கள் தொலைபேசி எண்' : 'Your phone number'}
+                placeholder={locale === 'ta' ? 'உங்கள் தொலைபேசி அல்லது வாட்ஸ்அப் எண் (கட்டாயம்)' : 'Your phone or WhatsApp number (required)'}
                 required
               />
             </div>
@@ -415,6 +460,18 @@ export function SubscriberFormModal({
               >
                 {locale === 'ta' ? 'Google உள்நுழைவு' : 'Google Sign In'}
               </button>
+            </div>
+
+            <div className="mt-2 pt-4 border-t border-gray-100 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2 text-xs text-text-muted dark:text-gray-400">
+              <span>{locale === 'ta' ? 'மேலும் விவரங்களுக்கு வாட்ஸ்அப்பில் தொடர்பு கொள்ள:' : 'For further queries, reach us on WhatsApp:'}</span>
+              <a
+                href={`https://wa.me/916382043976?text=${encodeURIComponent(locale === 'ta' ? 'ஹரே கிருஷ்ணா! பகவத் கீதை தமிழ் வகுப்பு குறித்து மேலும் விவரங்கள் அறிய விரும்புகிறேன்.' : 'Hare Krishna! I have a query regarding Ask Hare Krishna programs.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-extrabold text-[#25D366] hover:underline"
+              >
+                <span>WhatsApp: +91 63820 43976</span>
+              </a>
             </div>
           </form>
         )}

@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import axios from 'axios';
-import { ArrowRight, BookOpen, Loader2, Search, ShieldCheck, Trophy } from 'lucide-react';
+import { ArrowRight, BookOpen, Calendar, CheckCircle2, ExternalLink, Loader2, MapPin, Megaphone, Search, ShieldCheck, Trophy, Users } from 'lucide-react';
 import { GoogleLogin } from '@react-oauth/google';
 import { jwtDecode } from 'jwt-decode';
 
@@ -29,11 +29,25 @@ interface SubscriberQuizAttempt {
   id: number;
   article_id: number;
   article_title: string;
-  quiz_type: 'pooja_vidhi' | 'story';
+  quiz_type: 'pooja_vidhi' | 'story' | 'debate';
   score: number;
   total_questions: number;
   attempt_number: number;
   created_at: string;
+}
+
+interface ProgramAnnouncement {
+  id: number;
+  title: string;
+  description: string;
+  program_date: string | null;
+  venue_or_mode: string;
+  join_url: string;
+  poster_image_url: string | null;
+  target_language: string;
+  target_place: string;
+  rsvp_count: number;
+  has_rsvped: boolean;
 }
 
 interface DashboardPayload {
@@ -67,6 +81,9 @@ export default function DashboardPage() {
   const [dashboard, setDashboard] = useState<DashboardPayload | null>(null);
   const [quizSuggestions, setQuizSuggestions] = useState<QuizSuggestionItem[]>([]);
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
+  const [programs, setPrograms] = useState<ProgramAnnouncement[]>([]);
+  const [rsvpBusyId, setRsvpBusyId] = useState<number | null>(null);
+  const [rsvpMessage, setRsvpMessage] = useState<string | null>(null);
 
   const attempts = useMemo(() => dashboard?.attempts || [], [dashboard]);
   const attemptedQuizKeys = useMemo(
@@ -237,6 +254,78 @@ export default function DashboardPage() {
     fetchQuizSuggestions();
   }, [locale]);
 
+  useEffect(() => {
+    const fetchPrograms = async () => {
+      try {
+        const identifier =
+          dashboard?.subscriber?.email ||
+          dashboard?.subscriber?.phone_number ||
+          phoneNumber ||
+          '';
+        const response = await axios.get(`${API_BASE_URL}/program-announcements/`, {
+          params: {
+            language: locale,
+            ...(identifier ? { identifier } : {}),
+          },
+        });
+        const list = Array.isArray(response.data) ? response.data : (response.data.results || []);
+        setPrograms(list);
+      } catch (err) {
+        console.error('Programs load failed:', err);
+      }
+    };
+
+    fetchPrograms();
+  }, [locale, dashboard, phoneNumber]);
+
+  const handleProgramRsvp = async (program: ProgramAnnouncement) => {
+    const identifier =
+      dashboard?.subscriber?.email ||
+      dashboard?.subscriber?.phone_number ||
+      (typeof window !== 'undefined'
+        ? (window.localStorage.getItem(SUBSCRIBER_EMAIL_KEY) || window.localStorage.getItem(SUBSCRIBER_PHONE_KEY) || '')
+        : '') ||
+      phoneNumber;
+
+    if (!identifier.trim()) {
+      setRsvpMessage(
+        locale === 'ta'
+          ? 'நிகழ்ச்சியில் பதிவு செய்ய முதலில் மேலே Google அல்லது தொலைபேசி எண் மூலம் உள்நுழையவும்.'
+          : 'Please sign in with Google or your registered phone number above to RSVP.',
+      );
+      return;
+    }
+
+    setRsvpBusyId(program.id);
+    setRsvpMessage(null);
+    try {
+      const response = await axios.post(`${API_BASE_URL}/program-announcements/${program.id}/rsvp/`, {
+        identifier: identifier.trim(),
+        action: program.has_rsvped ? 'cancel' : 'register',
+      });
+      setPrograms((prev) =>
+        prev.map((item) =>
+          item.id === program.id
+            ? {
+                ...item,
+                has_rsvped: Boolean(response.data?.rsvped),
+                rsvp_count: typeof response.data?.rsvp_count === 'number' ? response.data.rsvp_count : item.rsvp_count,
+              }
+            : item,
+        ),
+      );
+    } catch (err) {
+      console.error('Program RSVP failed:', err);
+      setRsvpMessage(
+        locale === 'ta'
+          ? 'பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.'
+          : 'Could not update RSVP. Please make sure you are signed in and try again.',
+      );
+    } finally {
+      setRsvpBusyId(null);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-background-light dark:bg-background-dark text-text-main dark:text-white">
       <section className="border-b border-[#f3efe7] dark:border-neutral-800 bg-gradient-to-br from-primary/10 via-transparent to-transparent dark:from-primary/15">
@@ -259,6 +348,129 @@ export default function DashboardPage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-4 md:px-8 py-10">
+        {/* Upcoming Spiritual Programs & Announcements */}
+        {programs.length > 0 && (
+          <div id="upcoming-programs" className="mb-8 scroll-mt-28 rounded-3xl border border-primary/25 bg-gradient-to-br from-primary/10 via-white to-white dark:from-primary/15 dark:via-[#1a160f] dark:to-[#1a160f] shadow-sm p-6 md:p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="size-11 rounded-2xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                <Megaphone size={22} aria-hidden="true" />
+              </div>
+              <div>
+                <p className="text-xs uppercase tracking-[0.25em] text-primary font-black">
+                  {locale === 'ta' ? 'வரவிருக்கும் ஆன்மீக நிகழ்ச்சிகள்' : 'Upcoming Programs & Events'}
+                </p>
+                <h2 className="text-2xl font-black text-text-main dark:text-white">
+                  {locale === 'ta' ? 'சிறப்பு அறிவிப்புகள்' : 'Featured Devotional Programs'}
+                </h2>
+              </div>
+            </div>
+
+            {rsvpMessage && (
+              <div className="mb-4 rounded-2xl border border-amber-300/60 bg-amber-50 dark:bg-amber-950/30 text-amber-900 dark:text-amber-200 px-4 py-3 text-sm font-medium">
+                {rsvpMessage}
+              </div>
+            )}
+
+            <div className="grid gap-5 md:grid-cols-2">
+              {programs.map((program) => (
+                <article
+                  key={program.id}
+                  className="rounded-2xl border border-[#f3efe7] dark:border-neutral-800 bg-white dark:bg-[#1a160f] overflow-hidden shadow-sm flex flex-col justify-between"
+                >
+                  {program.poster_image_url && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={program.poster_image_url}
+                      alt={program.title}
+                      className="w-full h-44 object-cover border-b border-gray-100 dark:border-neutral-800"
+                    />
+                  )}
+                  <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                    <div>
+                      <h3 className="text-lg font-black text-text-main dark:text-white mb-2">
+                        {program.title}
+                      </h3>
+                      <div className="flex flex-wrap gap-3 text-xs font-bold text-text-muted dark:text-gray-400 mb-3">
+                        {program.program_date && (
+                          <span className="inline-flex items-center gap-1.5 text-primary">
+                            <Calendar size={14} aria-hidden="true" />
+                            {new Date(program.program_date).toLocaleString(locale === 'ta' ? 'ta-IN' : 'en-IN', {
+                              dateStyle: 'medium',
+                              timeStyle: 'short',
+                            })}
+                          </span>
+                        )}
+                        {program.venue_or_mode && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <MapPin size={14} aria-hidden="true" />
+                            {program.venue_or_mode}
+                          </span>
+                        )}
+                        <span className="inline-flex items-center gap-1.5">
+                          <Users size={14} aria-hidden="true" />
+                          {program.rsvp_count} {locale === 'ta' ? 'பதிவுகள்' : 'attending'}
+                        </span>
+                      </div>
+                      <p className="text-sm text-text-muted dark:text-gray-300 leading-relaxed whitespace-pre-line">
+                        {program.description}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2.5 pt-2">
+                      <button
+                        type="button"
+                        disabled={rsvpBusyId === program.id}
+                        onClick={() => handleProgramRsvp(program)}
+                        className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-black transition-all cursor-pointer disabled:opacity-60 ${
+                          program.has_rsvped
+                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
+                            : 'bg-primary text-black hover:bg-primary/90'
+                        }`}
+                      >
+                        {rsvpBusyId === program.id ? (
+                          <Loader2 size={15} className="animate-spin" />
+                        ) : (
+                          <CheckCircle2 size={15} aria-hidden="true" />
+                        )}
+                        <span>
+                          {program.has_rsvped
+                            ? (locale === 'ta' ? 'பதிவு செய்யப்பட்டது ✓' : 'Registered ✓')
+                            : (locale === 'ta' ? 'நான் பங்கேற்கிறேன்' : 'Register / Attend')}
+                        </span>
+                      </button>
+
+                      {program.join_url && (
+                        <a
+                          href={program.join_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-primary/30 px-4 py-2.5 text-sm font-bold text-primary hover:bg-primary/10 transition-all"
+                        >
+                          <span>{locale === 'ta' ? 'இணைப்பு' : 'Join Link'}</span>
+                          <ExternalLink size={14} aria-hidden="true" />
+                        </a>
+                      )}
+
+                      <a
+                        href={`https://wa.me/916382043976?text=${encodeURIComponent(
+                          locale === 'ta'
+                            ? `ஹரே கிருஷ்ணா! "${program.title}" குறித்து மேலும் விவரங்கள் அறிய விரும்புகிறேன்.`
+                            : `Hare Krishna! I would like to know more about "${program.title}".`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-[#25D366]/15 hover:bg-[#25D366] text-[#15803d] dark:text-[#4ade80] hover:text-white border border-[#25D366]/40 px-4 py-2.5 text-sm font-extrabold transition-all"
+                      >
+                        <span>{locale === 'ta' ? 'வாட்ஸ்அப்: +91 63820 43976' : 'WhatsApp: +91 63820 43976'}</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        )}
+
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="rounded-3xl border border-[#f3efe7] dark:border-neutral-800 bg-white dark:bg-[#1a160f] shadow-sm p-6 md:p-8 flex flex-col justify-between">
             <div>
@@ -415,7 +627,11 @@ export default function DashboardPage() {
                       </div>
                       <div>
                         <p className="text-xs uppercase tracking-[0.25em] text-primary font-black mb-2">
-                          {attempt.quiz_type === 'story' ? (locale === 'ta' ? 'Story Quiz' : 'Story Quiz') : (locale === 'ta' ? 'Pooja Vidhi Quiz' : 'Pooja Vidhi Quiz')}
+                          {attempt.quiz_type === 'story'
+                            ? 'Story Quiz'
+                            : attempt.quiz_type === 'debate'
+                              ? (locale === 'ta' ? 'விவாத வினாடி வினா' : 'Debate Quiz')
+                              : 'Pooja Vidhi Quiz'}
                         </p>
                         <h3 className="text-lg md:text-xl font-black leading-relaxed">{attempt.article_title}</h3>
                         <p className="text-sm text-text-muted dark:text-gray-400 mt-1">
@@ -430,7 +646,13 @@ export default function DashboardPage() {
                         <span>{attempt.score}/{attempt.total_questions}</span>
                       </div>
                       <Link
-                        href={attempt.quiz_type === 'pooja_vidhi' ? `/pooja-vidhis/${attempt.article_id}/quiz?lang=${locale}` : `/stories/${attempt.article_id}?lang=${locale}`}
+                        href={
+                          attempt.quiz_type === 'pooja_vidhi'
+                            ? `/pooja-vidhis/${attempt.article_id}/quiz?lang=${locale}`
+                            : attempt.quiz_type === 'debate'
+                              ? `/debate/${attempt.article_id}?lang=${locale}#debate-mcq-quiz`
+                              : `/stories/${attempt.article_id}?lang=${locale}`
+                        }
                         className="inline-flex items-center gap-2 rounded-xl border border-primary/20 px-4 py-2 text-sm font-black text-primary hover:bg-primary/10 transition-all"
                       >
                         <span>{locale === 'ta' ? 'Quiz மீண்டும் முயற்சி' : 'Retry Quiz'}</span>

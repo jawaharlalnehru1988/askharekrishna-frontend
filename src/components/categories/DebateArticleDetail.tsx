@@ -8,9 +8,26 @@ import remarkGfm from 'remark-gfm';
 import { useLanguage } from '../providers/LanguageContext';
 import Link from 'next/link';
 import { AudioPlayer } from '@/components/audio/AudioPlayer';
+import { PoojaVidhiQuiz } from '@/components/pooja-vidhis/PoojaVidhiQuiz';
+import { Locale } from '@/lib/dictionaries';
 import { RelatedDebates } from './RelatedDebates';
 import { UpNextBar } from './UpNextBar';
 import { SpiritualEcosystemSection } from './SpiritualEcosystemSection';
+
+interface DebateQuizOption {
+    id: number;
+    order: number;
+    option_text: string;
+    is_correct: boolean;
+}
+
+interface DebateQuizQuestion {
+    id: number;
+    order: number;
+    question_text: string;
+    is_active: boolean;
+    options: DebateQuizOption[];
+}
 
 interface DebateArticleNav {
     id?: number;
@@ -28,6 +45,7 @@ interface DebateArticle {
     audioPath?: string | null;
     previousArticle?: DebateArticleNav | null;
     nextArticle?: DebateArticleNav | null;
+    questions?: DebateQuizQuestion[];
 }
 
 import { ArticleUrlSync } from '../layout/ArticleUrlSync';
@@ -691,6 +709,19 @@ export default function DebateArticleDetail({
                         {article.article}
                     </ReactMarkdown>
                 </div>
+
+                {/* Interactive MCQ Quiz – shown below the end of the article when MCQs exist */}
+                {article.id && article.questions && article.questions.length > 0 && (
+                    <div id="debate-mcq-quiz" className="mt-14 pt-10 border-t border-[#e7dfcf] dark:border-neutral-800 no-print">
+                        <PoojaVidhiQuiz
+                            articleId={article.id}
+                            articleTitle={article.subTopic}
+                            locale={locale as Locale}
+                            questions={article.questions}
+                            quizType="debate"
+                        />
+                    </div>
+                )}
 
                 {/* Previous & Next Article Navigation */}
                 {(article.previousArticle || article.nextArticle) && (

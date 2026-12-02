@@ -26,7 +26,7 @@ interface PoojaVidhiQuizProps {
   articleTitle: string;
   locale: Locale;
   questions: PoojaVidhiQuestion[];
-  quizType?: 'pooja_vidhi' | 'story';
+  quizType?: 'pooja_vidhi' | 'story' | 'debate';
 }
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'https://api.askharekrishna.com/api';
@@ -44,7 +44,14 @@ export const PoojaVidhiQuiz = ({ articleId, articleTitle, locale, questions, qui
   const [scoreSuccess, setScoreSuccess] = useState<string | null>(null);
   const [hasSubmittedScore, setHasSubmittedScore] = useState(false);
 
-  const storageKey = useMemo(() => `${STORAGE_PREFIX}:${articleId}`, [articleId]);
+  const storageKey = useMemo(() => `${STORAGE_PREFIX}:${quizType}:${articleId}`, [quizType, articleId]);
+
+  useEffect(() => {
+    setResponses({});
+    setHasSubmittedScore(false);
+    setScoreError(null);
+    setScoreSuccess(null);
+  }, [articleId, locale]);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;

@@ -14,6 +14,8 @@ interface DebateArticleApiItem {
     article: string;
     slug: string;
     articleImage?: string | null;
+    audioPath?: string | null;
+    questions?: any[];
 }
 
 interface DebateCategoryApiItem {
