@@ -824,7 +824,11 @@ export default function TopicCategoriesSection() {
                                 className="w-full flex flex-col"
                             >
                                 <Link
-                                    href={card.href}
+                                    href={
+                                        locale !== 'en' && !card.href.startsWith('http')
+                                            ? `${card.href}${card.href.includes('?') ? '&' : '?'}lang=${locale}`
+                                            : card.href
+                                    }
                                     aria-label={`Navigate to ${card.title}`}
                                     className={`group relative flex-1 flex flex-col justify-between overflow-hidden rounded-2xl md:rounded-3xl p-6 sm:p-7 bg-white dark:bg-[#1f1a12] bg-gradient-to-br ${card.gradient} border border-neutral-200/90 dark:border-neutral-800 shadow-sm hover:shadow-xl transition-all duration-300 ${card.borderHover}`}
                                 >

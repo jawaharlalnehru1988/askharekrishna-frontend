@@ -153,7 +153,7 @@ export const DebateCarousel: React.FC<DebateCarouselProps> = ({ h }) => {
                             </div>
 
                             <Link
-                                href="/debate"
+                                href={locale === 'en' ? '/debate' : `/debate?lang=${encodeURIComponent(locale)}`}
                                 className="inline-flex items-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl bg-primary text-white hover:bg-primary-dark font-bold text-xs sm:text-sm md:text-base shadow-sm hover:shadow transition-all duration-200 active:scale-95 shrink-0"
                             >
                                 <span>{h?.viewAll || (locale === 'ta' ? 'அனைத்தையும் காண்க' : 'View All')}</span>

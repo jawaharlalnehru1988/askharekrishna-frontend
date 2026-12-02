@@ -13,20 +13,20 @@ import { NavbarSearch } from './NavbarSearch';
 
 import axios from 'axios';
 import Image from 'next/image';
-import { 
-  Menu, 
-  User, 
-  X, 
-  Home, 
-  Scale, 
-  Flame, 
-  Calendar, 
-  ShieldCheck, 
-  Sparkles, 
-  HeartHandshake, 
-  BookOpen, 
-  Baby, 
-  Video 
+import {
+  Menu,
+  User,
+  X,
+  Home,
+  Scale,
+  Flame,
+  Calendar,
+  ShieldCheck,
+  Sparkles,
+  HeartHandshake,
+  BookOpen,
+  Baby,
+  Video
 } from 'lucide-react';
 import logo from '@/app/askharekrishnalogo.jpg';
 
@@ -194,14 +194,12 @@ export function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isStoriesOpen, setIsStoriesOpen] = useState(false);
   const [showLoginForm, setShowLoginForm] = useState(false);
   const [topics, setTopics] = useState<StoryTopicGroup[]>([]);
   const [subscriberInitial, setSubscriberInitial] = useState<string | null>(null);
   const [subscriberName, setSubscriberName] = useState<string>('');
   const [subscriberPicture, setSubscriberPicture] = useState<string>('');
   const headerRef = useRef<HTMLElement>(null);
-  const storiesDropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const syncSubscriberBadge = () => {
@@ -238,20 +236,16 @@ export function Navbar() {
     fetchStories();
   }, [locale]);
 
-  // Close menu and dropdown when clicking outside or pressing Escape
+  // Close menu when clicking outside or pressing Escape
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
         setIsMenuOpen(false);
       }
-      if (storiesDropdownRef.current && !storiesDropdownRef.current.contains(event.target as Node)) {
-        setIsStoriesOpen(false);
-      }
     }
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
         setIsMenuOpen(false);
-        setIsStoriesOpen(false);
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
@@ -264,7 +258,12 @@ export function Navbar() {
 
   const isHomeActive = pathname === '/';
   const isDebateActive = pathname?.startsWith('/debate');
-  const isStoriesActive = pathname?.startsWith('/stories');
+
+  const withLang = (href: string) => {
+    if (locale === 'en' || !href.startsWith('/')) return href;
+    if (href.includes('lang=')) return href;
+    return `${href}${href.includes('?') ? '&' : '?'}lang=${locale}`;
+  };
 
   return (
     <header ref={headerRef} className={`sticky top-0 ${showLoginForm ? 'z-[10000]' : 'z-50'} w-full bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-b border-[#f3efe7] dark:border-neutral-800 transition-colors duration-200`}>
@@ -272,135 +271,51 @@ export function Navbar() {
       <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-2 lg:gap-4 h-16 lg:h-20">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 cursor-pointer group shrink-0">
+          <Link href={withLang('/')} className="flex items-center gap-3 cursor-pointer group shrink-0">
             <div className="size-11 sm:size-13 transition-transform group-hover:scale-105 overflow-hidden rounded-full border-2 border-primary/10 shadow-sm">
-              <Image 
-                src={logo} 
-                alt="Ask Hare Krishna" 
+              <Image
+                src={logo}
+                alt="Ask Hare Krishna"
                 className="h-full w-full object-cover"
                 priority
               />
             </div>
           </Link>
 
-          {/* Desktop Primary Nav: Strictly 3 tabs + Menu Bar button */}
+          {/* Desktop Primary Nav: Home, Debates + Menu Bar button */}
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-4 xl:gap-5 shrink-0">
             <Link
-              href="/"
+              href={withLang('/')}
               aria-current={isHomeActive ? 'page' : undefined}
-              className={`text-sm font-bold transition-colors cursor-pointer whitespace-nowrap py-1 border-b-2 ${
-                isHomeActive
+              className={`text-sm font-bold transition-colors cursor-pointer whitespace-nowrap py-1 border-b-2 ${isHomeActive
                   ? 'text-primary border-primary'
                   : 'text-text-main dark:text-gray-200 border-transparent hover:text-primary'
-              }`}
+                }`}
             >
               {t.home}
             </Link>
 
             <Link
-              href="/debate"
+              href={withLang('/debate')}
               aria-current={isDebateActive ? 'page' : undefined}
-              className={`text-sm font-bold transition-colors cursor-pointer whitespace-nowrap py-1 border-b-2 ${
-                isDebateActive
+              className={`text-sm font-bold transition-colors cursor-pointer whitespace-nowrap py-1 border-b-2 ${isDebateActive
                   ? 'text-primary border-primary'
                   : 'text-text-main dark:text-gray-200 border-transparent hover:text-primary'
-              }`}
+                }`}
             >
               {NAV_DEBATE_SHORT_LABELS[locale] || 'Debates'}
             </Link>
 
-            {/* 3rd Tab: Stories (compact dropdown so desktop stays at 3 tabs) */}
-            <div className="relative" ref={storiesDropdownRef}>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsStoriesOpen(!isStoriesOpen);
-                  setIsMenuOpen(false);
-                }}
-                aria-expanded={isStoriesOpen}
-                aria-controls="desktop-stories-menu"
-                aria-current={isStoriesActive ? 'page' : undefined}
-                className={`flex items-center gap-1 text-sm font-bold transition-colors cursor-pointer whitespace-nowrap py-1 border-b-2 ${
-                  isStoriesOpen || isStoriesActive
-                    ? 'text-primary border-primary'
-                    : 'text-text-main dark:text-gray-200 border-transparent hover:text-primary'
-                }`}
-              >
-                <span>{t.stories}</span>
-                <span aria-hidden="true" className="material-symbols-outlined text-lg transition-transform" style={{ transform: isStoriesOpen ? 'rotate(180deg)' : 'rotate(0)' }}>expand_more</span>
-              </button>
-
-              {isStoriesOpen && (
-                <div
-                  id="desktop-stories-menu"
-                  className="absolute top-full left-0 mt-2 w-72 bg-white dark:bg-[#1a150c] border border-[#f3efe7] dark:border-neutral-800 rounded-xl shadow-xl py-3 z-50 animate-in fade-in slide-in-from-top-2 duration-200"
-                >
-                  <div className="px-4 py-2 mb-2 border-b border-gray-100 dark:border-neutral-800 flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/60">{t.categories || 'Categories'}</span>
-                    <Link
-                      href="/stories"
-                      onClick={() => setIsStoriesOpen(false)}
-                      className="text-xs font-bold text-primary hover:underline"
-                    >
-                      {t.stories}
-                    </Link>
-                  </div>
-                  {topics.length > 0 ? (
-                    topics.map((topic, i) => (
-                      <div key={i} className="group/cat relative">
-                        <Link
-                          href={`/stories?topic=${encodeURIComponent(topic.name)}`}
-                          onClick={() => setIsStoriesOpen(false)}
-                          className="flex items-center justify-between px-4 py-2.5 text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-colors"
-                        >
-                          <span>{topic.name}</span>
-                          <span aria-hidden="true" className="material-symbols-outlined text-lg opacity-40">chevron_right</span>
-                        </Link>
-
-                        {/* Subtopics nested menu (on hover) */}
-                        <div className="absolute left-full top-[-12px] hidden group-hover/cat:block pt-3 pl-2">
-                          <div className="w-64 bg-white dark:bg-[#1a150c] border border-[#f3efe7] dark:border-neutral-800 rounded-xl shadow-2xl py-3 max-h-[70dvh] overflow-y-auto">
-                            {topic.articleList.map((story) => (
-                              <Link
-                                key={story.id}
-                                href={`/stories?topic=${encodeURIComponent(topic.name)}&story=${encodeURIComponent(story.slug || story.id.toString())}`}
-                                onClick={() => setIsStoriesOpen(false)}
-                                className="block px-4 py-2.5 text-xs font-semibold text-text-muted dark:text-gray-400 hover:bg-primary/5 hover:text-primary transition-colors border-l-2 border-transparent hover:border-primary"
-                              >
-                                {story.subTopic}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    ))
-                  ) : (
-                    <Link
-                      href="/stories"
-                      onClick={() => setIsStoriesOpen(false)}
-                      className="block px-4 py-2.5 text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-colors"
-                    >
-                      {t.stories}
-                    </Link>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Desktop Menu Bar Button holding all sections */}
+            {/* Desktop Menu Bar Button holding all sections & Stories */}
             <button
               type="button"
-              onClick={() => {
-                setIsMenuOpen(!isMenuOpen);
-                setIsStoriesOpen(false);
-              }}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
               aria-expanded={isMenuOpen}
               aria-controls="site-navigation-menu"
-              className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
-                isMenuOpen
+              className={`inline-flex items-center gap-2 px-3 py-2 rounded-xl border text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${isMenuOpen
                   ? 'bg-primary text-black border-primary shadow-sm'
                   : 'bg-gray-100/90 dark:bg-[#1a150c] text-text-main dark:text-gray-200 border-[#f3efe7] dark:border-neutral-800 hover:border-primary/40 hover:text-primary'
-              }`}
+                }`}
             >
               {isMenuOpen ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
               <span>{NAV_MENU_LABELS[locale] || 'Menu'}</span>
@@ -439,7 +354,7 @@ export function Navbar() {
 
             {subscriberInitial ? (
               <Link
-                href="/dashboard"
+                href={withLang('/dashboard')}
                 className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-primary/20 bg-primary/10 px-3 py-2 text-sm font-bold text-primary hover:bg-primary/15 transition-all whitespace-nowrap"
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[18px]">dashboard</span>
@@ -449,7 +364,7 @@ export function Navbar() {
 
             {subscriberInitial ? (
               <Link
-                href="/dashboard"
+                href={withLang('/dashboard')}
                 title={subscriberName}
                 className="size-9 sm:size-10 rounded-full bg-primary text-black font-black text-sm flex items-center justify-center border border-primary/30 shadow-sm overflow-hidden hover:opacity-90 transition-opacity shrink-0"
               >
@@ -468,7 +383,7 @@ export function Navbar() {
             ) : null}
 
             <LanguageSwitcher />
-            
+
             <button
               type="button"
               onClick={toggleTheme}
@@ -507,8 +422,8 @@ export function Navbar() {
                 {NAV_SECTIONS_LABELS[locale] || 'All Sections'}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                <Link 
-                  href="/" 
+                <Link
+                  href={withLang('/')}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={isHomeActive ? 'page' : undefined}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -520,7 +435,7 @@ export function Navbar() {
                 </Link>
 
                 <Link
-                  href="/debate"
+                  href={withLang('/debate')}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={isDebateActive ? 'page' : undefined}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -532,7 +447,7 @@ export function Navbar() {
                 </Link>
 
                 <Link
-                  href="/pooja-vidhis"
+                  href={withLang('/pooja-vidhis')}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={pathname?.startsWith('/pooja-vidhis') ? 'page' : undefined}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -544,7 +459,7 @@ export function Navbar() {
                 </Link>
 
                 <Link
-                  href="/vaishnava-calendar"
+                  href={withLang('/vaishnava-calendar')}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={pathname?.startsWith('/vaishnava-calendar') ? 'page' : undefined}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -556,7 +471,7 @@ export function Navbar() {
                 </Link>
 
                 <Link
-                  href="/ritvik-system"
+                  href={withLang('/ritvik-system')}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={pathname?.startsWith('/ritvik-system') ? 'page' : undefined}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -568,7 +483,7 @@ export function Navbar() {
                 </Link>
 
                 <Link
-                  href="/festival-insights"
+                  href={withLang('/festival-insights')}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={pathname?.startsWith('/festival-insights') ? 'page' : undefined}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -580,7 +495,7 @@ export function Navbar() {
                 </Link>
 
                 <Link
-                  href="/vaishnava-etiquettes"
+                  href={withLang('/vaishnava-etiquettes')}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={pathname?.startsWith('/vaishnava-etiquettes') ? 'page' : undefined}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -592,7 +507,7 @@ export function Navbar() {
                 </Link>
 
                 <Link
-                  href="/bhagavad-gita"
+                  href={withLang('/bhagavad-gita')}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={pathname?.startsWith('/bhagavad-gita') ? 'page' : undefined}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -604,7 +519,7 @@ export function Navbar() {
                 </Link>
 
                 <Link
-                  href="/baby-names"
+                  href={withLang('/baby-names')}
                   onClick={() => setIsMenuOpen(false)}
                   aria-current={pathname?.startsWith('/baby-names') ? 'page' : undefined}
                   className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -617,7 +532,7 @@ export function Navbar() {
 
                 {locale === 'ta' && (
                   <Link
-                    href="/bgvideo"
+                    href={withLang('/bgvideo')}
                     onClick={() => setIsMenuOpen(false)}
                     aria-current={pathname?.startsWith('/bgvideo') ? 'page' : undefined}
                     className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-text-main dark:text-gray-200 hover:bg-primary/10 hover:text-primary transition-all"
@@ -637,7 +552,7 @@ export function Navbar() {
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/70">{t.stories}</span>
                   <Link
-                    href="/stories"
+                    href={withLang('/stories')}
                     onClick={() => setIsMenuOpen(false)}
                     className="text-xs font-bold text-primary hover:underline"
                   >
@@ -648,7 +563,7 @@ export function Navbar() {
                   {topics.map((topic, i) => (
                     <Link
                       key={i}
-                      href={`/stories?topic=${encodeURIComponent(topic.name)}`}
+                      href={withLang(`/stories?topic=${encodeURIComponent(topic.name)}`)}
                       onClick={() => setIsMenuOpen(false)}
                       className="text-sm font-bold text-text-main dark:text-gray-200 hover:text-primary transition-colors py-1.5 flex items-center justify-between"
                     >
@@ -675,7 +590,7 @@ export function Navbar() {
         onClose={() => setShowLoginForm(false)}
         onSuccess={() => {
           setShowLoginForm(false);
-          router.push('/dashboard');
+          router.push(withLang('/dashboard'));
         }}
       />
     </header>

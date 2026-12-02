@@ -192,7 +192,7 @@ const DevotionalStories = ({ dictionary }: { dictionary: Awaited<ReturnType<type
                         {/* Navigation / Breadcrumbs */}
                         <div className="mt-8 flex flex-wrap items-center gap-4">
                             <Link
-                                href="/"
+                                href={locale === 'en' ? '/' : `/?lang=${encodeURIComponent(locale)}`}
                                 className="flex items-center text-sm font-bold text-text-muted hover:text-primary transition-colors"
                             >
                                 <Home size={18} className="mr-1.5" />
@@ -201,7 +201,7 @@ const DevotionalStories = ({ dictionary }: { dictionary: Awaited<ReturnType<type
 
                             <div className="size-1 rounded-full bg-border-light dark:bg-border-dark" />
                             <Link
-                                href="/stories"
+                                href={locale === 'en' ? '/stories' : `/stories?lang=${encodeURIComponent(locale)}`}
                                 className={`text-sm font-bold transition-colors ${viewMode === 'topics' ? 'text-primary' : 'text-text-muted hover:text-primary'}`}
                             >
                                 {navbar.stories}
@@ -211,7 +211,7 @@ const DevotionalStories = ({ dictionary }: { dictionary: Awaited<ReturnType<type
                                 <>
                                     <div className="size-1 rounded-full bg-border-light dark:bg-border-dark" />
                                     <Link
-                                        href={`/stories?topic=${encodeURIComponent(selectedTopicName)}`}
+                                        href={locale === 'en' ? `/stories?topic=${encodeURIComponent(selectedTopicName)}` : `/stories?topic=${encodeURIComponent(selectedTopicName)}&lang=${encodeURIComponent(locale)}`}
                                         className={`text-sm font-bold transition-colors ${viewMode === 'articles' ? 'text-primary' : 'text-text-muted hover:text-primary'}`}
                                     >
                                         {selectedTopicName}

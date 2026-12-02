@@ -201,7 +201,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({ h }) => {
                             {/* Action Buttons */}
                             <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
                                 <Link
-                                    href="/stories"
+                                    href={locale === 'en' ? '/stories' : `/stories?lang=${encodeURIComponent(locale)}`}
                                     className="group relative overflow-hidden inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-neutral-950 font-bold text-sm shadow-lg shadow-amber-950/40 hover:scale-105 active:scale-95 transition-all duration-200"
                                 >
                                     {/* Continuous subtle diagonal light shine */}
@@ -210,7 +210,7 @@ export const HomeHero: React.FC<HomeHeroProps> = ({ h }) => {
                                     <span className="relative z-10">{h?.hero?.startListening || "Start Reading"}</span>
                                 </Link>
                                 <Link
-                                    href="/vaishnava-calendar"
+                                    href={locale === 'en' ? '/vaishnava-calendar' : `/vaishnava-calendar?lang=${encodeURIComponent(locale)}`}
                                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm backdrop-blur-md border border-white/20 hover:border-amber-400/50 hover:scale-105 active:scale-95 transition-all duration-200 shadow-md"
                                 >
                                     <Calendar className="size-4 text-amber-300" />

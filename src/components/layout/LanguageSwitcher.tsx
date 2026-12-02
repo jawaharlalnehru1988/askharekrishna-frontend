@@ -42,8 +42,13 @@ export function LanguageSwitcher() {
             }
         }
 
-        // Update the ?lang query parameter to reload with the new language
-        url.searchParams.set('lang', nextLocale);
+        // Clean bare URL for English; explicit ?lang=... for regional languages
+        url.searchParams.delete('language');
+        if (nextLocale === 'en') {
+            url.searchParams.delete('lang');
+        } else {
+            url.searchParams.set('lang', nextLocale);
+        }
 
         window.location.href = url.toString();
     };

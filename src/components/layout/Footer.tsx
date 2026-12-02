@@ -31,7 +31,7 @@ export function Footer() {
 
                 <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-10">
                     <div className="flex flex-col gap-4 max-w-md">
-                        <Link href="/" className="flex items-center gap-3 text-text-main dark:text-white group">
+                        <Link href={locale === 'en' ? '/' : `/?lang=${encodeURIComponent(locale)}`} className="flex items-center gap-3 text-text-main dark:text-white group">
                             <div className="size-11 rounded-full overflow-hidden border-2 border-primary/20 shadow-sm transition-transform group-hover:scale-105 shrink-0">
                                 <Image
                                     src="/askharekrishnalogo.jpg"

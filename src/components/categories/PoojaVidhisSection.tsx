@@ -50,7 +50,6 @@ const PoojaVidhisSection = ({ isHomePage = true }: { isHomePage?: boolean }) => 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [searchQuery, setSearchQuery] = useState('');
-    const [activeCategory, setActiveCategory] = useState<string>('All');
     const scrollContainerRef = useRef<HTMLDivElement>(null);
 
     const scroll = (direction: 'left' | 'right') => {
@@ -84,7 +83,8 @@ const PoojaVidhisSection = ({ isHomePage = true }: { isHomePage?: boolean }) => 
     }, [locale, apiBaseUrl]);
 
     const handleWhatsAppShare = (article: PoojaVidhiArticle) => {
-        const articleUrl = `${window.location.origin}/pooja-vidhis/${article.id}`;
+        const langSuffix = locale === 'en' ? '' : `?lang=${encodeURIComponent(locale)}`;
+        const articleUrl = `${window.location.origin}/pooja-vidhis/${article.id}${langSuffix}`;
         const message = `Check out this Pooja Vidhi article: *${article.subTopic}*\n\nRead here: ${articleUrl}`;
         const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank');
@@ -111,14 +111,15 @@ const PoojaVidhisSection = ({ isHomePage = true }: { isHomePage?: boolean }) => 
     }, [categories]);
 
     const filteredArticles = allArticles.filter(article => {
-        const matchesSearch = article.subTopic.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            article.article.toLowerCase().includes(searchQuery.toLowerCase());
-        const matchesCategory = activeCategory === 'All' || article.mainTopic === activeCategory;
-        return matchesSearch && matchesCategory;
+        const query = searchQuery.trim().toLowerCase();
+        if (!query) return true;
+        return (
+            article.subTopic.toLowerCase().includes(query) ||
+            article.article.toLowerCase().includes(query)
+        );
     });
 
     const displayArticles = isHomePage ? filteredArticles.slice(0, 12) : filteredArticles;
-    const availableCategories = ['All', ...categories.map(cat => cat.name)];
 
     const SkeletonCard = () => (
         <div className={`flex flex-col bg-white dark:bg-[#2a2418] rounded-2xl border border-[#f3efe7] dark:border-neutral-800 overflow-hidden animate-pulse ${
@@ -192,7 +193,7 @@ const PoojaVidhisSection = ({ isHomePage = true }: { isHomePage?: boolean }) => 
                             </div>
 
                             <Link
-                                href="/pooja-vidhis"
+                                href={locale === 'en' ? '/pooja-vidhis' : `/pooja-vidhis?lang=${encodeURIComponent(locale)}`}
                                 className="inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 bg-primary/10 hover:bg-primary text-primary hover:text-black font-bold rounded-xl transition-all border border-primary/20 hover:border-transparent active:scale-95 whitespace-nowrap text-xs sm:text-sm md:text-base"
                             >
                                 <span>{p?.viewAll || (locale === 'ta' ? 'அனைத்தையும் காண்க' : 'View All')}</span>
@@ -203,8 +204,8 @@ const PoojaVidhisSection = ({ isHomePage = true }: { isHomePage?: boolean }) => 
                 </div>
 
                 {!isHomePage && (
-                    <div className="flex flex-col md:flex-row gap-6 mb-12 items-center">
-                        <div className="relative w-full md:max-w-md group">
+                    <div className="flex justify-center mb-12">
+                        <div className="relative w-full max-w-xl group">
                             <input
                                 type="text"
                                 placeholder={locale === 'ta' ? 'தேடுக...' : 'Search vidhis...'}
@@ -218,21 +219,6 @@ const PoojaVidhisSection = ({ isHomePage = true }: { isHomePage?: boolean }) => 
                             >
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                             </svg>
-                        </div>
-
-                        <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 w-full no-scrollbar">
-                            {availableCategories.map((cat) => (
-                                <button
-                                    key={cat}
-                                    onClick={() => setActiveCategory(cat)}
-                                    className={`whitespace-nowrap px-6 py-2.5 rounded-full text-sm font-bold transition-all border ${activeCategory === cat
-                                            ? 'bg-text-main dark:bg-white text-white dark:text-black border-transparent shadow-md'
-                                            : 'bg-white dark:bg-[#2a2418] text-text-muted dark:text-gray-400 border-[#f3efe7] dark:border-neutral-800 hover:border-primary hover:text-primary'
-                                        }`}
-                                >
-                                    {cat}
-                                </button>
-                            ))}
                         </div>
                     </div>
                 )}
@@ -250,7 +236,7 @@ const PoojaVidhisSection = ({ isHomePage = true }: { isHomePage?: boolean }) => 
                     ) : displayArticles.length > 0 ? (
                         displayArticles.map((article, index) => (
                             <Link
-                                href={`/pooja-vidhis/${article.id}?lang=${locale}`}
+                                href={locale === 'en' ? `/pooja-vidhis/${article.id}` : `/pooja-vidhis/${article.id}?lang=${encodeURIComponent(locale)}`}
                                 key={`${article.id}-${article.mainTopic}-${index}`}
                                 className={`group flex flex-col bg-white dark:bg-[#2a2418] rounded-2xl border border-[#f3efe7] dark:border-neutral-800 hover:border-primary/40 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden cursor-pointer ${
                                     isHomePage
@@ -313,7 +299,7 @@ const PoojaVidhisSection = ({ isHomePage = true }: { isHomePage?: boolean }) => 
                                 {locale === 'ta' ? 'முடிவுகள் எதுவும் இல்லை' : 'No Vidhis Found'}
                             </h3>
                             <p className="text-text-muted dark:text-gray-400">
-                                {locale === 'ta' ? 'உங்கள் தேடலை மாற்ற முயற்சிக்கவும்.' : 'Try adjusting your search or category filter.'}
+                                {locale === 'ta' ? 'உங்கள் தேடலை மாற்ற முயற்சிக்கவும்.' : 'Try adjusting your search.'}
                             </p>
                         </div>
                     )}

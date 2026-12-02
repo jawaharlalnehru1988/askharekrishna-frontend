@@ -80,9 +80,11 @@ export const StoriesCarousel: React.FC<StoriesCarouselProps> = ({ h }) => {
             articleCount: topic.articleList?.length || 0,
             backgroundImage: topic.image || DEFAULT_CATEGORY_IMAGE,
             icon: ICON_MAPPER[topic.name] || "book_2",
-            href: `/stories?topic=${encodeURIComponent(topic.name)}`
+            href: locale === 'en'
+                ? `/stories?topic=${encodeURIComponent(topic.name)}`
+                : `/stories?topic=${encodeURIComponent(topic.name)}&lang=${encodeURIComponent(locale)}`
         }));
-    }, [topics, h.categories]);
+    }, [topics, h.categories, locale]);
 
     const visibleStoryCategories = useMemo(() => storyCategories.slice(0, 8), [storyCategories]);
 
@@ -95,7 +97,7 @@ export const StoriesCarousel: React.FC<StoriesCarouselProps> = ({ h }) => {
                         <p className="mt-2 text-text-muted dark:text-gray-400">{h.audioDesc}</p>
                     </div>
                     {storyCategories.length > 8 && (
-                        <Link href="/stories" className="hidden font-bold transition-colors sm:flex text-primary hover:text-yellow-600 text-sm items-center gap-1">
+                        <Link href={locale === 'en' ? '/stories' : `/stories?lang=${encodeURIComponent(locale)}`} className="hidden font-bold transition-colors sm:flex text-primary hover:text-yellow-600 text-sm items-center gap-1">
                             {h.viewAll} <span className="material-symbols-outlined text-base">arrow_forward</span>
                         </Link>
                     )}

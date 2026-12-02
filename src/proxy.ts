@@ -57,23 +57,18 @@ export function proxy(request: NextRequest) {
         return redirectResponse;
     }
 
-    // 2. Locale Resolution on askharekrishna.com
+    // 2. Strict URL-Driven Locale Resolution on askharekrishna.com
+    // Bare URLs without ?lang=... ALWAYS default to English ('en').
+    // Regional languages (e.g. Tamil) activate ONLY when ?lang=ta (or ?language=ta) is present in the URL.
     let locale: ValidLocale = 'en';
 
     const queryLang = (url.searchParams.get('lang') || url.searchParams.get('language') || '').toLowerCase();
-    const cookieLang = (request.cookies.get('askharekrishna-locale')?.value || '').toLowerCase();
-
-    const isArticlePath = /^\/(vaishnava-calendar|stories|pooja-vidhis|debate)\/[^/]+/.test(url.pathname);
 
     if (VALID_LOCALES.includes(queryLang as ValidLocale)) {
         locale = queryLang as ValidLocale;
     } else if (subLocale) {
         // Fallback for local testing if requested on a subdomain
         locale = subLocale;
-    } else if (!isArticlePath && VALID_LOCALES.includes(cookieLang as ValidLocale)) {
-        // For general pages, fall back to cookie preference.
-        // For article pages: if it doesn't have a language query param, that is English.
-        locale = cookieLang as ValidLocale;
     }
 
     // Pass locale downstream to Server Components via request header
@@ -88,15 +83,6 @@ export function proxy(request: NextRequest) {
 
     // Also set it in the response header for client visibility
     response.headers.set('x-locale', locale);
-
-    // Persist language choice in cookie if it changed
-    if (cookieLang !== locale) {
-        response.cookies.set('askharekrishna-locale', locale, {
-            path: '/',
-            maxAge: 31536000,
-            sameSite: 'lax',
-        });
-    }
 
     return response;
 }

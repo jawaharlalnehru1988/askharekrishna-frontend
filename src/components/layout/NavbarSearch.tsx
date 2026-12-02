@@ -193,7 +193,11 @@ export function NavbarSearch({
     if (onNavigate) {
       onNavigate();
     }
-    router.push(url);
+    const targetUrl =
+      locale === 'en'
+        ? url
+        : `${url}${url.includes('?') ? '&' : '?'}lang=${encodeURIComponent(locale)}`;
+    router.push(targetUrl);
   };
 
   const placeholderText =
